@@ -8,7 +8,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
 
-/* Safely hide Netlify watermark badge only */
+/* Hide Netlify watermark badge */
 #netlify-badge,
 #netlify-badge-frame,
 .netlify-badge,
@@ -48,9 +48,7 @@ body[dir="rtl"] { direction: rtl; }
 
 .app {
   position:relative; z-index:3;
-  width:100%;
-  height:100vh;
-  height:100dvh;
+  width:100%; height:100vh; height:100dvh;
   display:flex; flex-direction:column;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 8px);
@@ -320,12 +318,31 @@ header {
   touch-action: manipulation;
 }
 
+/* Leaderboard styles */
+.lb-list {
+  display:flex; flex-direction:column; gap:7px; margin-top:6px;
+}
+.lb-row {
+  display:flex; align-items:center; justify-content:space-between;
+  background:#f8fafc; border:1px solid #e2e8f0;
+  padding:9px 11px; border-radius:12px; gap:8px;
+}
+.lb-row.top1 { background:linear-gradient(90deg,#fef9c3,#fff); border-color:#fde047; }
+.lb-row.top2 { background:linear-gradient(90deg,#f1f5f9,#fff); border-color:#cbd5e1; }
+.lb-row.top3 { background:linear-gradient(90deg,#ffedd5,#fff); border-color:#fdba74; }
+.lb-left { display:flex; align-items:center; gap:8px; min-width:0; }
+.lb-rank { font-size:15px; font-weight:900; width:24px; text-align:center; flex-shrink:0; }
+.lb-name { font-size:12.5px; font-weight:800; color:#0f172a; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:135px; }
+.lb-right { text-align:right; flex-shrink:0; }
+.lb-refs { font-size:11px; font-weight:900; color:var(--red); }
+.lb-earned { font-size:10px; font-weight:800; color:#0369a1; }
+.lb-empty { text-align:center; font-size:11.5px; color:#64748b; padding:10px 4px; font-weight:600; }
+
 .bottom-nav {
   width:100%; max-width:430px; margin:5px auto 2px; padding:4px;
   background:rgba(255,255,255,0.94); border:1px solid rgba(217,28,43,0.22);
   border-radius:30px; display:flex; justify-content:space-between; flex-shrink:0;
-  z-index: 20;
-  position: relative;
+  z-index: 20; position: relative;
 }
 .nav-pill {
   flex:1; border:none; background:transparent; color:#64748b;
@@ -496,11 +513,12 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
         </div>
       </section>
 
-      <!-- SLIDE 2: SNOWFLAKES & REFERRALS -->
+      <!-- SLIDE 2: SNOWFLAKES, REFERRALS & LEADERBOARD -->
       <section class="slide">
         <div class="slide-inner">
           <div class="tag">❄️ SNOWFLAKES & REFERRALS</div>
           <h2 class="section-title" data-i18n="flakesTitle">Snowflakes</h2>
+
           <div class="panel-card" style="margin-top:10px;">
             <div class="flake-balance-box">
               <div>
@@ -537,6 +555,17 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
             <button type="button" style="width:100%;margin-top:10px;padding:11px;border:none;border-radius:11px;background:linear-gradient(120deg,#0284c7,#0369a1);color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;touch-action:manipulation;" onclick="shareReferral()">
               🔗 Share Referral Link
             </button>
+          </div>
+
+          <!-- LEADERBOARD -->
+          <div class="panel-card">
+            <h3 style="font-size:15.5px;font-weight:900;margin-bottom:4px;">🏆 Top Referrers</h3>
+            <p style="font-size:11.5px;color:#64748b;margin-bottom:8px;">
+              Players with the most referrals & earned Snowflakes
+            </p>
+            <div class="lb-list" id="leaderboardList">
+              <div class="lb-empty">No referrals yet — be the first! 🎁</div>
+            </div>
           </div>
         </div>
       </section>
@@ -619,6 +648,7 @@ let currencyMode = "stars";
 let userFlakes = 0;
 let userOrders = [];
 let refCount = 0;
+let leaderboard = [];
 
 function haptic(t="light"){ try{ tg?.HapticFeedback?.impactOccurred(t); }catch(e){} }
 let toastTimer;
@@ -731,16 +761,46 @@ function openSupport(){
 
 function shareReferral(){
   const uid = tg?.initDataUnsafe?.user?.id || "";
-  const link = "https://t.me/" + BOT_USERNAME + "?start=ref_" + uid;
+  const uname = (tg?.initDataUnsafe?.user?.first_name || "Player").replace(/_/g, " ").slice(0, 20);
+  const link = "https://t.me/" + BOT_USERNAME + "?start=ref_" + uid + "_" + encodeURIComponent(uname);
   if (tg) tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Join SleighKing — CarsStation CPM2 Christmas Store!"));
   else navigator.clipboard?.writeText(link);
   showToast("🔗 Referral link ready!");
+}
+
+function renderLeaderboard(){
+  const el = document.getElementById("leaderboardList");
+  if (!el) return;
+
+  if (!leaderboard || !leaderboard.length){
+    el.innerHTML = `<div class="lb-empty">No referrals yet — be the first! 🎁</div>`;
+    return;
+  }
+
+  const medals = ["🥇", "🥈", "🥉"];
+  el.innerHTML = leaderboard.slice(0, 10).map((u, i) => {
+    const topClass = i === 0 ? "top1" : i === 1 ? "top2" : i === 2 ? "top3" : "";
+    const rank = i < 3 ? medals[i] : ("#" + (i + 1));
+    return `
+      <div class="lb-row ${topClass}">
+        <div class="lb-left">
+          <span class="lb-rank">${rank}</span>
+          <span class="lb-name">${u.name || ("Player " + String(u.user_id || "").slice(-4))}</span>
+        </div>
+        <div class="lb-right">
+          <div class="lb-refs">${u.refCount || 0} refs</div>
+          <div class="lb-earned">+${u.earnedFlakes || 0} ❄️</div>
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
 async function syncState(){
   const uid = tg?.initDataUnsafe?.user?.id || "";
   if (!STATE_API_URL || STATE_API_URL.includes("PASTE_")) {
     renderOrders();
+    renderLeaderboard();
     return;
   }
 
@@ -758,6 +818,8 @@ async function syncState(){
       document.getElementById("flakesBig").innerText = userFlakes + " ❄️";
     }
     if (Array.isArray(data.orders)) userOrders = data.orders;
+    if (Array.isArray(data.leaderboard)) leaderboard = data.leaderboard;
+
     if (typeof data.refCount === "number") {
       refCount = data.refCount;
       const p = refCount % 3;
@@ -785,9 +847,11 @@ async function syncState(){
     updateStockUI();
     updateCartTotal();
     renderOrders();
+    renderLeaderboard();
   } catch(e) {
     console.warn("Sync failed", e);
     renderOrders();
+    renderLeaderboard();
   }
 }
 
@@ -885,7 +949,6 @@ viewport.addEventListener("touchmove", e => {
   }
 
   if (axisLock !== "horizontal") return;
-
   if (e.cancelable) e.preventDefault();
 
   const offset = -(currentSlide * 20) + (dx / viewport.clientWidth) * 100;
@@ -903,7 +966,6 @@ viewport.addEventListener("touchend", () => {
     else if (dx > 55 && currentSlide > 0) goToSlide(currentSlide - 1);
     else goToSlide(currentSlide);
   }
-
   axisLock = null;
 });
 
@@ -918,37 +980,23 @@ viewport.addEventListener("touchcancel", () => {
 viewport.addEventListener("mousedown", e => {
   if (e.button !== 0) return;
   if (isInteractiveTarget(e.target)) return;
-
-  startX = e.clientX;
-  startY = e.clientY;
-  currentX = startX;
-  currentY = startY;
-  isDragging = true;
-  axisLock = null;
+  startX = e.clientX; startY = e.clientY;
+  currentX = startX; currentY = startY;
+  isDragging = true; axisLock = null;
 });
 
 window.addEventListener("mousemove", e => {
   if (!isDragging) return;
-
-  currentX = e.clientX;
-  currentY = e.clientY;
-  const dx = currentX - startX;
-  const dy = currentY - startY;
+  currentX = e.clientX; currentY = e.clientY;
+  const dx = currentX - startX, dy = currentY - startY;
   const absX = Math.abs(dx), absY = Math.abs(dy);
 
   if (!axisLock) {
     if (absX < 14 && absY < 14) return;
-    if (absX > absY * 1.4) {
-      axisLock = "horizontal";
-      track.classList.add("dragging");
-    } else if (absY > absX * 1.1) {
-      axisLock = "vertical";
-      return;
-    } else {
-      return;
-    }
+    if (absX > absY * 1.4) { axisLock = "horizontal"; track.classList.add("dragging"); }
+    else if (absY > absX * 1.1) { axisLock = "vertical"; return; }
+    else return;
   }
-
   if (axisLock !== "horizontal") return;
   const offset = -(currentSlide * 20) + (dx / viewport.clientWidth) * 100;
   track.style.transform = `translateX(${offset}%)`;
@@ -965,7 +1013,6 @@ window.addEventListener("mouseup", () => {
     else if (dx > 55 && currentSlide > 0) goToSlide(currentSlide - 1);
     else goToSlide(currentSlide);
   }
-
   axisLock = null;
 });
 
@@ -1018,6 +1065,7 @@ renderDiscounts();
 updateStockUI();
 updateCartTotal();
 renderOrders();
+renderLeaderboard();
 syncState();
 setInterval(syncState, 15000);
 </script>
