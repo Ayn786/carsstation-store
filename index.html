@@ -33,7 +33,9 @@ body[dir="rtl"] { direction: rtl; }
 
 .app {
   position:relative; z-index:3;
-  width:100%; height:100dvh;
+  width:100%;
+  height:100vh;
+  height:100dvh;
   display:flex; flex-direction:column;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 8px);
@@ -176,6 +178,7 @@ header {
 .step-btn {
   width:32px; height:32px; border-radius:9px; border:none;
   background:var(--red); color:#fff; font-size:18px; font-weight:900; cursor:pointer;
+  touch-action: manipulation;
 }
 .step-btn:disabled { background:#cbd5e1; color:#64748b; }
 .qty-num { min-width:22px; text-align:center; font-size:15.5px; font-weight:900; }
@@ -212,6 +215,7 @@ header {
   align-items:center;
   gap:2px;
   transition:all 0.18s ease;
+  touch-action: manipulation;
 }
 .curr-btn span { font-size:9.5px; font-weight:700; opacity:0.8; }
 .curr-btn.active {
@@ -236,6 +240,7 @@ header {
   background:linear-gradient(125deg,#ff3344,#d91c2b 65%,#a80d1b);
   padding:12px 16px; border-radius:12px;
   font-size:12.5px; font-weight:900; cursor:pointer;
+  touch-action: manipulation;
 }
 .checkout-btn:disabled { opacity:0.45; }
 
@@ -255,6 +260,7 @@ header {
 .refresh-btn {
   border:none; background:rgba(255,255,255,0.22); color:#fff;
   padding:5px 10px; border-radius:18px; font-size:10.5px; font-weight:800; cursor:pointer;
+  touch-action: manipulation;
 }
 .orders-list { padding:12px; display:flex; flex-direction:column; gap:9px; }
 .order-gift-item { background:#fff7f7; border:1px solid rgba(217,28,43,0.2); border-radius:13px; padding:10px 12px; }
@@ -268,6 +274,7 @@ header {
   border:none; background:var(--red); color:#fff;
   font-family:inherit; font-size:10px; font-weight:800;
   padding:5px 8px; border-radius:6px; cursor:pointer;
+  touch-action: manipulation;
 }
 
 .panel-card {
@@ -295,18 +302,21 @@ header {
 .topup-btn {
   border:1px solid #7dd3fc; background:#f0f9ff; color:#0369a1;
   padding:10px; border-radius:11px; font-size:12px; font-weight:900; cursor:pointer;
+  touch-action: manipulation;
 }
 
 .bottom-nav {
   width:100%; max-width:430px; margin:5px auto 2px; padding:4px;
   background:rgba(255,255,255,0.94); border:1px solid rgba(217,28,43,0.22);
   border-radius:30px; display:flex; justify-content:space-between; flex-shrink:0;
-  z-index: 10;
+  z-index: 20;
+  position: relative;
 }
 .nav-pill {
   flex:1; border:none; background:transparent; color:#64748b;
   font-family:inherit; font-size:10.5px; font-weight:800; padding:9px 2px;
   border-radius:24px; cursor:pointer; transition:all 0.22s ease;
+  touch-action: manipulation;
 }
 .nav-pill.active { background:linear-gradient(120deg,var(--red),#a80d1b); color:#fff; }
 
@@ -391,9 +401,9 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
                   <div class="flake-price-note" id="flakePrice1">❄️ 8 Snowflakes (-20%)</div>
                 </div>
                 <div class="stepper">
-                  <button class="step-btn" id="minus1" onclick="changeQty(1,-1)">−</button>
+                  <button type="button" class="step-btn" id="minus1" onclick="changeQty(1,-1)">−</button>
                   <span class="qty-num" id="qty1">0</span>
-                  <button class="step-btn" id="plus1" onclick="changeQty(1,1)">+</button>
+                  <button type="button" class="step-btn" id="plus1" onclick="changeQty(1,1)">+</button>
                 </div>
               </div>
             </div>
@@ -423,9 +433,9 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
                   <div class="flake-price-note" id="flakePrice2">❄️ 40 Snowflakes (-20%)</div>
                 </div>
                 <div class="stepper">
-                  <button class="step-btn" id="minus2" onclick="changeQty(2,-1)">−</button>
+                  <button type="button" class="step-btn" id="minus2" onclick="changeQty(2,-1)">−</button>
                   <span class="qty-num" id="qty2">0</span>
-                  <button class="step-btn" id="plus2" onclick="changeQty(2,1)">+</button>
+                  <button type="button" class="step-btn" id="plus2" onclick="changeQty(2,1)">+</button>
                 </div>
               </div>
             </div>
@@ -434,11 +444,11 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
           <div class="payment-mode-card">
             <div class="payment-mode-title">💳 SELECT PAYMENT MODE</div>
             <div class="currency-toggle">
-              <button class="curr-btn active" id="currStarsBtn" onclick="setCurrency('stars')">
+              <button type="button" class="curr-btn active" id="currStarsBtn" onclick="setCurrency('stars')">
                 ⭐ Stars
                 <span>Full Price</span>
               </button>
-              <button class="curr-btn" id="currFlakesBtn" onclick="setCurrency('flakes')">
+              <button type="button" class="curr-btn" id="currFlakesBtn" onclick="setCurrency('flakes')">
                 ❄️ Snowflakes
                 <span>Discount Applied!</span>
               </button>
@@ -450,7 +460,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
               <small>TOTAL CART</small>
               <div class="cart-total" id="cartTotal">⭐ 0 Stars</div>
             </div>
-            <button id="buyBtn" class="checkout-btn" onclick="checkoutCart()">OPEN GIFTS →</button>
+            <button type="button" id="buyBtn" class="checkout-btn" onclick="checkoutCart()">SELECT PACKS</button>
           </div>
         </div>
       </section>
@@ -464,7 +474,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
             <div class="ribbon-top"></div>
             <div class="orders-box-header">
               <h3>🎁 My Gift Box Orders</h3>
-              <button class="refresh-btn" onclick="syncState()">↻ Sync</button>
+              <button type="button" class="refresh-btn" onclick="syncState()">↻ Sync</button>
             </div>
             <div class="orders-list" id="ordersList"></div>
           </div>
@@ -482,7 +492,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
                 <small style="font-size:10.5px;font-weight:800;color:#0369a1;">YOUR BALANCE</small>
                 <div class="flake-big" id="flakesBig">0 ❄️</div>
               </div>
-              <button style="padding:9px 13px;border:none;background:#0284c7;color:#fff;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;" onclick="openBotCmd('snowflakes')">
+              <button type="button" style="padding:9px 13px;border:none;background:#0284c7;color:#fff;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;" onclick="openBotCmd('snowflakes')">
                 + Top Up
               </button>
             </div>
@@ -490,10 +500,10 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
               <b>1 ❄️ Snowflake = 1 ⭐ Star.</b> Top up up to <b>100 ❄️</b> (minimum 10 ❄️) and use Snowflakes to buy packs at a discounted price!
             </p>
             <div class="topup-grid">
-              <button class="topup-btn" onclick="openBotCmd('topup_10')">+10 ❄️ (10⭐)</button>
-              <button class="topup-btn" onclick="openBotCmd('topup_25')">+25 ❄️ (25⭐)</button>
-              <button class="topup-btn" onclick="openBotCmd('topup_50')">+50 ❄️ (50⭐)</button>
-              <button class="topup-btn" onclick="openBotCmd('topup_100')">+100 ❄️ (100⭐)</button>
+              <button type="button" class="topup-btn" onclick="openBotCmd('topup_10')">+10 ❄️ (10⭐)</button>
+              <button type="button" class="topup-btn" onclick="openBotCmd('topup_25')">+25 ❄️ (25⭐)</button>
+              <button type="button" class="topup-btn" onclick="openBotCmd('topup_50')">+50 ❄️ (50⭐)</button>
+              <button type="button" class="topup-btn" onclick="openBotCmd('topup_100')">+100 ❄️ (100⭐)</button>
             </div>
           </div>
 
@@ -509,4 +519,487 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
             <div class="progress-bar-bg">
               <div class="progress-bar-fill" id="refProgressFill" style="width:0%"></div>
             </div>
-            <button style="width:100%;margin-top:10px;padding:11px;border:none;border-radius:11px;background:linear-gradient(120deg,#0284c7,#0369a1);color:#fff;font-weight:900;font-s
+            <button type="button" style="width:100%;margin-top:10px;padding:11px;border:none;border-radius:11px;background:linear-gradient(120deg,#0284c7,#0369a1);color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;touch-action:manipulation;" onclick="shareReferral()">
+              🔗 Share Referral Link
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: STEPS -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="tag">⚡ HOW IT WORKS</div>
+          <h2 class="section-title">Instant Delivery</h2>
+          <div class="panel-card" style="margin-top:10px;">
+            <h4 style="font-size:14px;font-weight:900;margin-bottom:4px;">1. Pick Packs & Quantities</h4>
+            <p style="font-size:12px;color:#475569;line-height:1.5;">Choose with + and −. Pay with Stars or discounted Snowflakes.</p>
+          </div>
+          <div class="panel-card">
+            <h4 style="font-size:14px;font-weight:900;margin-bottom:4px;">2. Verified Payment</h4>
+            <p style="font-size:12px;color:#475569;line-height:1.5;">Bot checks stock and exact amount before confirming.</p>
+          </div>
+          <div class="panel-card">
+            <h4 style="font-size:14px;font-weight:900;margin-bottom:4px;">3. Order ID & Auto Unbox</h4>
+            <p style="font-size:12px;color:#475569;line-height:1.5;">Receive accounts in chat with a unique CS- Order ID, also saved in My Orders.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: ABOUT & SUPPORT -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="tag">🛠️ ABOUT & SUPPORT</div>
+          <h2 class="section-title">CarsStation CPM2</h2>
+          <div class="panel-card" style="margin-top:10px;">
+            <p style="font-size:12px;line-height:1.55;color:#475569;">Premium Car Parking Multiplayer 2 accounts: Pack 1 (10,000 Coins + KING) and Pack 2 (Camaro ZL1 + Mustang GTD + Ford Focus).</p>
+          </div>
+          <button type="button" style="width:100%;margin-bottom:9px;padding:12px;border:1px solid rgba(217,28,43,0.3);background:#fff;color:var(--red);border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation;" onclick="openBotCmd('my_orders')">📦 Open Orders in Bot</button>
+          <button type="button" style="width:100%;margin-bottom:9px;padding:12px;border:1px solid rgba(217,28,43,0.3);background:#fff;color:var(--red);border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation;" onclick="openBotCmd('support')">🛠️ Contact Support</button>
+
+          <footer>
+            © 2026 CarsStation CPM2 • Merry Christmas! 🎄<br>
+            <span class="love-line">Crafted in @TradeStationCPM2 with love 💕</span>
+          </footer>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-pill active" onclick="goToSlide(0)">🎁 Store</button>
+    <button type="button" class="nav-pill" onclick="goToSlide(1)">📦 Orders</button>
+    <button type="button" class="nav-pill" onclick="goToSlide(2)">❄️ Flakes</button>
+    <button type="button" class="nav-pill" onclick="goToSlide(3)">⚡ Steps</button>
+    <button type="button" class="nav-pill" onclick="goToSlide(4)">❄️ Help</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready(); tg.expand();
+  try { tg.setHeaderColor('#f4f8ff'); tg.setBackgroundColor('#f4f8ff'); } catch(e){}
+}
+
+const BOT_USERNAME = "carstationcpm2bot";
+const STATE_API_URL = "https://webapp.telebothost.com/ownlang/webapp/636993685916563/api_state";
+
+let settings = {
+  p1_star_price: 10, p1_star_mrp: 15, p1_flake_disc: 20,
+  p2_star_price: 50, p2_star_mrp: 65, p2_flake_disc: 20,
+  bulk_flake_extra: 5,
+  maintenance: false,
+  maintenance_msg: "🛠️ Store is under brief maintenance. Please check back soon!"
+};
+
+let packs = {
+  1: { qty: 0, stock: 10 },
+  2: { qty: 0, stock: 10 }
+};
+let currencyMode = "stars";
+let userFlakes = 0;
+let userOrders = [];
+let refCount = 0;
+
+function haptic(t="light"){ try{ tg?.HapticFeedback?.impactOccurred(t); }catch(e){} }
+let toastTimer;
+function showToast(m){
+  const el = document.getElementById("toast");
+  el.innerText = m; el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove("show"), 2400);
+}
+
+function calcFlake(starPrice, discPct){
+  return Math.max(1, Math.round(starPrice * (1 - discPct/100)));
+}
+
+function renderDiscounts(){
+  const f1 = calcFlake(settings.p1_star_price, settings.p1_flake_disc);
+  const f2 = calcFlake(settings.p2_star_price, settings.p2_flake_disc);
+
+  document.getElementById("mrp1").innerText = settings.p1_star_mrp + "⭐";
+  document.getElementById("starPrice1").innerText = settings.p1_star_price + "⭐";
+  const off1 = Math.max(0, Math.round((1 - settings.p1_star_price/settings.p1_star_mrp)*100));
+  document.getElementById("disc1").innerText = "-" + off1 + "%";
+  document.getElementById("flakePrice1").innerText = "❄️ " + f1 + " Snowflakes (-" + settings.p1_flake_disc + "%)";
+
+  document.getElementById("mrp2").innerText = settings.p2_star_mrp + "⭐";
+  document.getElementById("starPrice2").innerText = settings.p2_star_price + "⭐";
+  const off2 = Math.max(0, Math.round((1 - settings.p2_star_price/settings.p2_star_mrp)*100));
+  document.getElementById("disc2").innerText = "-" + off2 + "%";
+  document.getElementById("flakePrice2").innerText = "❄️ " + f2 + " Snowflakes (-" + settings.p2_flake_disc + "%)";
+}
+
+function updateStockUI(){
+  [1,2].forEach(id => {
+    const s = packs[id].stock;
+    const b = document.getElementById("stockBadge" + id);
+    b.className = "stock-badge";
+    if (s <= 0){ b.classList.add("stock-out"); b.innerText = "Out of Stock"; }
+    else if (s < 10){ b.classList.add("stock-low"); b.innerText = "Only " + s + " left"; }
+    else { b.classList.add("stock-high"); b.innerText = "Available"; }
+
+    if (packs[id].qty > s) packs[id].qty = s;
+    document.getElementById("qty" + id).innerText = packs[id].qty;
+    document.getElementById("plus" + id).disabled = (s <= 0 || packs[id].qty >= s);
+    document.getElementById("minus" + id).disabled = (packs[id].qty <= 0);
+  });
+}
+
+function changeQty(id, delta){
+  const p = packs[id];
+  if (delta > 0){
+    if (p.stock <= 0) return showToast("Out of stock");
+    if (p.qty >= p.stock) return showToast("Only " + p.stock + " left");
+    p.qty++;
+  } else {
+    if (p.qty <= 0) return;
+    p.qty--;
+  }
+  haptic(); updateStockUI(); updateCartTotal();
+}
+
+function setCurrency(mode){
+  currencyMode = mode;
+  document.getElementById("currStarsBtn").classList.toggle("active", mode==="stars");
+  document.getElementById("currFlakesBtn").classList.toggle("active", mode==="flakes");
+  haptic();
+  updateCartTotal();
+}
+
+function updateCartTotal(){
+  const q1 = packs[1].qty, q2 = packs[2].qty;
+  let total = 0;
+  if (currencyMode === "stars"){
+    total = q1 * settings.p1_star_price + q2 * settings.p2_star_price;
+    document.getElementById("cartTotal").innerText = "⭐ " + total + " Stars";
+  } else {
+    const u1 = calcFlake(settings.p1_star_price, settings.p1_flake_disc);
+    const u2 = calcFlake(settings.p2_star_price, settings.p2_flake_disc);
+    total = q1 * u1 + q2 * u2;
+    if (q1 + q2 >= 2 && settings.bulk_flake_extra > 0){
+      total = Math.max(1, Math.round(total * (1 - settings.bulk_flake_extra/100)));
+    }
+    document.getElementById("cartTotal").innerText = "❄️ " + total + " Flakes";
+  }
+  const btn = document.getElementById("buyBtn");
+  btn.disabled = (q1 + q2 === 0);
+  btn.innerText = (q1+q2 === 0) ? "SELECT PACKS" : "OPEN " + (q1+q2) + " GIFT" + (q1+q2>1?"S":"") + " →";
+}
+
+function checkoutCart(){
+  const q1 = packs[1].qty, q2 = packs[2].qty;
+  if (q1 + q2 === 0) return;
+  haptic("medium");
+  const cmd = currencyMode === "stars" ? ("buy_" + q1 + "_" + q2) : ("payflakes_" + q1 + "_" + q2);
+  openBotCmd(cmd);
+}
+
+function openBotCmd(param){
+  haptic();
+  const url = "https://t.me/" + BOT_USERNAME + "?start=" + param;
+  if (tg) tg.openTelegramLink(url);
+  else window.location.href = url;
+}
+
+function shareReferral(){
+  const uid = tg?.initDataUnsafe?.user?.id || "";
+  const link = "https://t.me/" + BOT_USERNAME + "?start=ref_" + uid;
+  if (tg) tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Join CarsStation CPM2 Christmas Store!"));
+  else navigator.clipboard?.writeText(link);
+  showToast("🔗 Referral link ready!");
+}
+
+async function syncState(){
+  const uid = tg?.initDataUnsafe?.user?.id || "";
+  if (!STATE_API_URL || STATE_API_URL.includes("PASTE_")) {
+    renderOrders();
+    return;
+  }
+
+  try {
+    const url = STATE_API_URL + (uid ? ("?user_id=" + uid) : "");
+    const res = await fetch(url);
+    const data = await res.json();
+
+    if (typeof data.stock1 === "number") packs[1].stock = data.stock1;
+    if (typeof data.stock2 === "number") packs[2].stock = data.stock2;
+    if (data.settings) settings = data.settings;
+    if (typeof data.snowflakes === "number") {
+      userFlakes = data.snowflakes;
+      document.getElementById("headerFlakes").innerText = "❄️ " + userFlakes;
+      document.getElementById("flakesBig").innerText = userFlakes + " ❄️";
+    }
+    if (Array.isArray(data.orders)) userOrders = data.orders;
+    if (typeof data.refCount === "number") {
+      refCount = data.refCount;
+      const p = refCount % 3;
+      document.getElementById("refProgressText").innerText = p + "/3";
+      document.getElementById("refTotalText").innerText = refCount;
+      document.getElementById("refProgressFill").style.width = ((p/3)*100) + "%";
+    }
+
+    if (settings.maintenance) {
+      document.getElementById("maintenanceMsg").innerText = settings.maintenance_msg || "Back soon!";
+      document.getElementById("maintenanceOverlay").classList.add("show");
+    } else {
+      document.getElementById("maintenanceOverlay").classList.remove("show");
+    }
+
+    const rec = data.recent_sales || [];
+    if (rec.length){
+      const txt = rec.map(r => "🎉 " + r.name + " bought " + r.pack).join("  •  ");
+      document.getElementById("tickerMove").innerText = "🔥 " + txt + "  •  🎄 Merry Christmas!";
+    } else {
+      document.getElementById("tickerMove").innerText = "🎄 Welcome to CarsStation CPM2 Christmas Store!";
+    }
+
+    renderDiscounts();
+    updateStockUI();
+    updateCartTotal();
+    renderOrders();
+  } catch(e) {
+    console.warn("Sync failed", e);
+    renderOrders();
+  }
+}
+
+function renderOrders(){
+  const el = document.getElementById("ordersList");
+  if (!el) return;
+
+  const cleanOrders = (userOrders || []).filter(o => o && o.account && !o.account.startsWith("/"));
+
+  if (!cleanOrders.length){
+    el.innerHTML = `<div style="text-align:center;padding:24px 12px;">
+      <div style="font-size:42px;">🎁</div>
+      <h4 style="margin:7px 0 4px;font-size:15px;font-weight:900;">No Gift Boxes Opened Yet</h4>
+      <p style="font-size:12px;color:#64748b;line-height:1.45;">Pick a pack from the Store slide to unbox your first CPM2 account.</p>
+    </div>`;
+    return;
+  }
+  el.innerHTML = cleanOrders.map(o => `
+    <div class="order-gift-item">
+      <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;">
+        <span style="color:#166534;">🎁 ${o.order_id || "CS-ORDER"}</span>
+        <span style="color:#64748b;">${o.date || ""}</span>
+      </div>
+      <div style="font-size:11.5px;color:#475569;font-weight:700;margin-top:3px;">${o.pack || ""}</div>
+      <div class="order-account-box">
+        <span>${o.account || "Pending"}</span>
+        <button type="button" class="copy-mini" onclick="copyAcc('${o.account || ""}')">COPY</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function copyAcc(txt){
+  if (!txt) return;
+  navigator.clipboard?.writeText(txt);
+  haptic("medium"); showToast("📋 Copied!");
+}
+
+// ================= SAFE SWIPE SLIDER (WON'T STEAL BUTTON CLICKS) =================
+const track = document.getElementById("sliderTrack");
+const viewport = document.getElementById("sliderViewport");
+const navPills = document.querySelectorAll(".nav-pill");
+
+let currentSlide = 0;
+let startX = 0, startY = 0, currentX = 0, currentY = 0;
+let isDragging = false;
+let axisLock = null;
+
+function goToSlide(idx){
+  currentSlide = Math.max(0, Math.min(4, idx));
+  track.style.transform = `translateX(-${currentSlide * 20}%)`;
+  navPills.forEach((p,i) => p.classList.toggle("active", i === currentSlide));
+  haptic();
+  if (currentSlide === 1 || currentSlide === 2) syncState();
+}
+
+function isInteractiveTarget(target) {
+  if (!target || !target.closest) return false;
+  return !!target.closest("button, select, input, textarea, a, .stepper, .currency-toggle, .bottom-nav, .copy-mini, .refresh-btn, .topup-btn, .action-btn");
+}
+
+// Touch events
+viewport.addEventListener("touchstart", e => {
+  if (e.touches.length > 1) return;
+  if (isInteractiveTarget(e.target)) return;
+
+  startX = e.touches[0].clientX;
+  startY = e.touches[0].clientY;
+  currentX = startX;
+  currentY = startY;
+  isDragging = true;
+  axisLock = null;
+}, { passive: true });
+
+viewport.addEventListener("touchmove", e => {
+  if (!isDragging) return;
+
+  currentX = e.touches[0].clientX;
+  currentY = e.touches[0].clientY;
+  const dx = currentX - startX;
+  const dy = currentY - startY;
+  const absX = Math.abs(dx), absY = Math.abs(dy);
+
+  if (!axisLock) {
+    if (absX < 14 && absY < 14) return;
+
+    if (absX > absY * 1.4) {
+      axisLock = "horizontal";
+      track.classList.add("dragging");
+    } else if (absY > absX * 1.1) {
+      axisLock = "vertical";
+      return;
+    } else {
+      return;
+    }
+  }
+
+  if (axisLock !== "horizontal") return;
+
+  if (e.cancelable) e.preventDefault();
+
+  const offset = -(currentSlide * 20) + (dx / viewport.clientWidth) * 100;
+  track.style.transform = `translateX(${offset}%)`;
+}, { passive: false });
+
+viewport.addEventListener("touchend", () => {
+  if (!isDragging) return;
+  isDragging = false;
+  track.classList.remove("dragging");
+
+  if (axisLock === "horizontal") {
+    const dx = currentX - startX;
+    if (dx < -55 && currentSlide < 4) goToSlide(currentSlide + 1);
+    else if (dx > 55 && currentSlide > 0) goToSlide(currentSlide - 1);
+    else goToSlide(currentSlide);
+  }
+
+  axisLock = null;
+});
+
+viewport.addEventListener("touchcancel", () => {
+  if (!isDragging) return;
+  isDragging = false;
+  axisLock = null;
+  track.classList.remove("dragging");
+  goToSlide(currentSlide);
+});
+
+// Mouse drag fallback (desktop / preview)
+viewport.addEventListener("mousedown", e => {
+  if (e.button !== 0) return;
+  if (isInteractiveTarget(e.target)) return;
+
+  startX = e.clientX;
+  startY = e.clientY;
+  currentX = startX;
+  currentY = startY;
+  isDragging = true;
+  axisLock = null;
+});
+
+window.addEventListener("mousemove", e => {
+  if (!isDragging) return;
+
+  currentX = e.clientX;
+  currentY = e.clientY;
+  const dx = currentX - startX;
+  const dy = currentY - startY;
+  const absX = Math.abs(dx), absY = Math.abs(dy);
+
+  if (!axisLock) {
+    if (absX < 14 && absY < 14) return;
+    if (absX > absY * 1.4) {
+      axisLock = "horizontal";
+      track.classList.add("dragging");
+    } else if (absY > absX * 1.1) {
+      axisLock = "vertical";
+      return;
+    } else {
+      return;
+    }
+  }
+
+  if (axisLock !== "horizontal") return;
+  const offset = -(currentSlide * 20) + (dx / viewport.clientWidth) * 100;
+  track.style.transform = `translateX(${offset}%)`;
+});
+
+window.addEventListener("mouseup", () => {
+  if (!isDragging) return;
+  isDragging = false;
+  track.classList.remove("dragging");
+
+  if (axisLock === "horizontal") {
+    const dx = currentX - startX;
+    if (dx < -55 && currentSlide < 4) goToSlide(currentSlide + 1);
+    else if (dx > 55 && currentSlide > 0) goToSlide(currentSlide - 1);
+    else goToSlide(currentSlide);
+  }
+
+  axisLock = null;
+});
+
+// ================= LANGUAGES =================
+const translations = {
+  en: { hero: "PICK YOUR <br><span>GIFT PACKS.</span>", ordersTitle: "My Orders", flakesTitle: "Snowflakes" },
+  ru: { hero: "ВЫБЕРИТЕ <br><span>ПОДАРКИ.</span>", ordersTitle: "Мои заказы", flakesTitle: "Снежинки" },
+  ar: { hero: "اختر <br><span>هداياك.</span>", ordersTitle: "طلباتي", flakesTitle: "ثلوج" },
+  af: { hero: "KIES JOU <br><span>GESKENKPAKKETTE.</span>", ordersTitle: "My Bestellings", flakesTitle: "Sneeuvlokkies" }
+};
+
+function setLanguage(lang){
+  document.documentElement.lang = lang;
+  document.body.dir = (lang === "ar") ? "rtl" : "ltr";
+  const t = translations[lang] || translations.en;
+  document.querySelector('[data-i18n="hero"]').innerHTML = t.hero;
+  document.querySelector('[data-i18n="ordersTitle"]').innerText = t.ordersTitle;
+  document.querySelector('[data-i18n="flakesTitle"]').innerText = t.flakesTitle;
+}
+
+// ================= SNOW CANVAS =================
+const canvas = document.getElementById("snowCanvas");
+const ctx = canvas.getContext("2d");
+let flakes = [];
+function resizeSnow(){ canvas.width = innerWidth; canvas.height = innerHeight; }
+function initSnow(){
+  flakes = [];
+  for (let i=0; i<Math.floor(innerWidth/14); i++){
+    flakes.push({
+      x: Math.random()*canvas.width, y: Math.random()*canvas.height,
+      r: Math.random()*2.4+1, sy: Math.random()*1.1+0.5, sx: Math.random()*0.8-0.4,
+      o: Math.random()*0.65+0.25
+    });
+  }
+}
+function drawSnow(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  for (const f of flakes){
+    ctx.beginPath(); ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(255,255,255,${f.o})`; ctx.fill();
+    f.y += f.sy; f.x += f.sx;
+    if (f.y > canvas.height+5){ f.y=-5; f.x=Math.random()*canvas.width; }
+  }
+  requestAnimationFrame(drawSnow);
+}
+resizeSnow(); initSnow(); drawSnow();
+window.addEventListener("resize", ()=>{ resizeSnow(); initSnow(); });
+
+renderDiscounts();
+updateStockUI();
+updateCartTotal();
+renderOrders();
+syncState();
+setInterval(syncState, 15000);
+</script>
+</body>
+</html>
