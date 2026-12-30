@@ -80,23 +80,32 @@ header {
 .ticker-move { display:inline-block; white-space:nowrap; animation:ticker 18s linear infinite; }
 @keyframes ticker { 0%{transform:translateX(100%)} 100%{transform:translateX(-100%)} }
 
-.slider-viewport { flex:1; width:100%; overflow:hidden; position:relative; touch-action:pan-y; }
+.slider-viewport {
+  flex:1; width:100%; overflow:hidden; position:relative;
+  touch-action: pan-y;
+}
 .slider-track {
   display:flex; width:500%; height:100%;
-  transition:transform 0.4s cubic-bezier(0.22,1,0.36,1); will-change:transform;
+  transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);
+  will-change:transform;
 }
 .slider-track.dragging { transition:none; }
+
 .slide {
-  width:20%; height:100%; overflow-y:auto; overflow-x:hidden;
-  padding:8px 15px 22px; display:flex; flex-direction:column; align-items:center;
+  width:20%; height:100%;
+  overflow-y:auto; overflow-x:hidden;
+  padding:8px 15px 22px;
+  display:flex; flex-direction:column; align-items:center;
   scrollbar-width:none;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 .slide::-webkit-scrollbar { display:none; }
 
 .slide-inner {
   width:100%; max-width:430px;
-  margin: 0 auto;
-  padding-top: 6px;
+  margin:0 auto;
+  padding-top:6px;
   display:flex; flex-direction:column; align-items:center;
 }
 
@@ -204,15 +213,10 @@ header {
   gap:2px;
   transition:all 0.18s ease;
 }
-.curr-btn span {
-  font-size:9.5px;
-  font-weight:700;
-  opacity:0.8;
-}
+.curr-btn span { font-size:9.5px; font-weight:700; opacity:0.8; }
 .curr-btn.active {
   background:linear-gradient(125deg,#ff3344,#d91c2b);
-  color:#fff;
-  border-color:#d91c2b;
+  color:#fff; border-color:#d91c2b;
   box-shadow:0 5px 14px rgba(217,28,43,0.32);
 }
 .curr-btn.active span { opacity:0.95; }
@@ -297,6 +301,7 @@ header {
   width:100%; max-width:430px; margin:5px auto 2px; padding:4px;
   background:rgba(255,255,255,0.94); border:1px solid rgba(217,28,43,0.22);
   border-radius:30px; display:flex; justify-content:space-between; flex-shrink:0;
+  z-index: 10;
 }
 .nav-pill {
   flex:1; border:none; background:transparent; color:#64748b;
@@ -504,5 +509,4 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
             <div class="progress-bar-bg">
               <div class="progress-bar-fill" id="refProgressFill" style="width:0%"></div>
             </div>
-            <button style="width:100%;margin-top:10px;padding:11px;border:none;border-radius:11px;background:linear-gradient(120deg,#0284c7,#0369a1);color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;" onclick="shareReferral()">
-              🔗 Share
+            <button style="width:100%;margin-top:10px;padding:11px;border:none;border-radius:11px;background:linear-gradient(120deg,#0284c7,#0369a1);color:#fff;font-weight:900;font-s
