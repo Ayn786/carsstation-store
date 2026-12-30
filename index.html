@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>CarsStation CPM2 | Christmas Gift Store</title>
+<title>SleighKing | CarsStation CPM2 Christmas Store</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
@@ -550,16 +550,16 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
       <section class="slide">
         <div class="slide-inner">
           <div class="tag">🛠️ ABOUT & SUPPORT</div>
-          <h2 class="section-title">CarsStation CPM2</h2>
+          <h2 class="section-title">SleighKing</h2>
           <div class="panel-card" style="margin-top:10px;">
             <p style="font-size:12px;line-height:1.55;color:#475569;">Premium Car Parking Multiplayer 2 accounts: Pack 1 (10,000 Coins + KING) and Pack 2 (Camaro ZL1 + Mustang GTD + Ford Focus).</p>
           </div>
           <button type="button" style="width:100%;margin-bottom:9px;padding:12px;border:1px solid rgba(217,28,43,0.3);background:#fff;color:var(--red);border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation;" onclick="openBotCmd('my_orders')">📦 Open Orders in Bot</button>
-          <button type="button" style="width:100%;margin-bottom:9px;padding:12px;border:1px solid rgba(217,28,43,0.3);background:#fff;color:var(--red);border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation;" onclick="openBotCmd('support')">🛠️ Contact Support</button>
+          <button type="button" style="width:100%;margin-bottom:9px;padding:12px;border:1px solid rgba(217,28,43,0.3);background:#fff;color:var(--red);border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation;" onclick="openSupport()">🛠️ Contact Support (@Xyxx_crews)</button>
 
           <footer>
-            © 2026 CarsStation CPM2 • Merry Christmas! 🎄<br>
-            <span class="love-line">Crafted in @TradeStationCPM2 with love 💕</span>
+            © 2026 SleighKing • CarsStation CPM2 • Merry Christmas! 🎄<br>
+            <span class="love-line">Official Support: @Xyxx_crews • Crafted with love 💕</span>
           </footer>
         </div>
       </section>
@@ -707,10 +707,17 @@ function openBotCmd(param){
   else window.location.href = url;
 }
 
+function openSupport(){
+  haptic();
+  const url = "https://t.me/Xyxx_crews";
+  if (tg) tg.openTelegramLink(url);
+  else window.location.href = url;
+}
+
 function shareReferral(){
   const uid = tg?.initDataUnsafe?.user?.id || "";
   const link = "https://t.me/" + BOT_USERNAME + "?start=ref_" + uid;
-  if (tg) tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Join CarsStation CPM2 Christmas Store!"));
+  if (tg) tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent("Join SleighKing — CarsStation CPM2 Christmas Store!"));
   else navigator.clipboard?.writeText(link);
   showToast("🔗 Referral link ready!");
 }
@@ -756,7 +763,7 @@ async function syncState(){
       const txt = rec.map(r => "🎉 " + r.name + " bought " + r.pack).join("  •  ");
       document.getElementById("tickerMove").innerText = "🔥 " + txt + "  •  🎄 Merry Christmas!";
     } else {
-      document.getElementById("tickerMove").innerText = "🎄 Welcome to CarsStation CPM2 Christmas Store!";
+      document.getElementById("tickerMove").innerText = "🎄 Welcome to SleighKing — CarsStation CPM2!";
     }
 
     renderDiscounts();
@@ -804,7 +811,7 @@ function copyAcc(txt){
   haptic("medium"); showToast("📋 Copied!");
 }
 
-// ================= SAFE SWIPE SLIDER (WON'T STEAL BUTTON CLICKS) =================
+// ================= SAFE SWIPE SLIDER =================
 const track = document.getElementById("sliderTrack");
 const viewport = document.getElementById("sliderViewport");
 const navPills = document.querySelectorAll(".nav-pill");
@@ -827,7 +834,6 @@ function isInteractiveTarget(target) {
   return !!target.closest("button, select, input, textarea, a, .stepper, .currency-toggle, .bottom-nav, .copy-mini, .refresh-btn, .topup-btn, .action-btn");
 }
 
-// Touch events
 viewport.addEventListener("touchstart", e => {
   if (e.touches.length > 1) return;
   if (isInteractiveTarget(e.target)) return;
@@ -894,7 +900,6 @@ viewport.addEventListener("touchcancel", () => {
   goToSlide(currentSlide);
 });
 
-// Mouse drag fallback (desktop / preview)
 viewport.addEventListener("mousedown", e => {
   if (e.button !== 0) return;
   if (isInteractiveTarget(e.target)) return;
