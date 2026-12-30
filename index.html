@@ -8,24 +8,6 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
 
-/* Hide Netlify badge */
-#netlify-badge,
-#netlify-badge-frame,
-.netlify-badge,
-[data-netlify-badge],
-netlify-badge,
-iframe[src*="netlify.com"],
-iframe[src*="netlify.app/badge"],
-iframe[title*="Netlify" i],
-a[href*="netlify.com"][target="_blank"] {
-  display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  width: 0 !important;
-  height: 0 !important;
-}
-
 :root {
   --red: #d91c2b;
   --dark-red: #9e0b18;
@@ -49,21 +31,19 @@ body[dir="rtl"] { direction: rtl; }
 
 #snowCanvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
 
-/* FIXED: fixed inset guarantees full viewport height inside Telegram WebView */
 .app {
-  position:fixed;
-  inset:0;
-  z-index:3;
+  position:relative; z-index:3;
   width:100%;
-  display:flex;
-  flex-direction:column;
+  height:100vh;
+  height:100dvh;
+  display:flex; flex-direction:column;
   padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 6px);
+  padding-bottom: env(safe-area-inset-bottom, 8px);
 }
 
 header {
   width:100%; max-width:520px; margin:0 auto;
-  padding:10px 16px 4px;
+  padding:11px 16px 5px;
   display:flex; justify-content:space-between; align-items:center; flex-shrink:0;
 }
 
@@ -91,7 +71,7 @@ header {
 }
 
 .ticker-wrap {
-  width:100%; max-width:480px; margin:4px auto 3px;
+  width:100%; max-width:480px; margin:5px auto 3px;
   height:28px; overflow:hidden;
   background:rgba(255,255,255,0.9);
   border:1px solid rgba(217,28,43,0.22);
@@ -102,18 +82,13 @@ header {
 .ticker-move { display:inline-block; white-space:nowrap; animation:ticker 18s linear infinite; }
 @keyframes ticker { 0%{transform:translateX(100%)} 100%{transform:translateX(-100%)} }
 
-/* FIXED: min-height:0 allows flex child to shrink and keeps bottom nav visible */
 .slider-viewport {
-  flex: 1 1 0%;
-  min-height: 0;
-  width:100%;
-  overflow:hidden;
-  position:relative;
+  flex:1; width:100%; overflow:hidden; position:relative;
   touch-action: pan-y;
 }
 .slider-track {
   display:flex; width:500%; height:100%;
-  transition:transform 0.35s cubic-bezier(0.22,1,0.36,1);
+  transition:transform 0.4s cubic-bezier(0.22,1,0.36,1);
   will-change:transform;
 }
 .slider-track.dragging { transition:none; }
@@ -121,7 +96,7 @@ header {
 .slide {
   width:20%; height:100%;
   overflow-y:auto; overflow-x:hidden;
-  padding:6px 15px 16px;
+  padding:8px 15px 22px;
   display:flex; flex-direction:column; align-items:center;
   scrollbar-width:none;
   touch-action: pan-y;
@@ -132,7 +107,7 @@ header {
 .slide-inner {
   width:100%; max-width:430px;
   margin:0 auto;
-  padding-top:4px;
+  padding-top:6px;
   display:flex; flex-direction:column; align-items:center;
 }
 
@@ -144,8 +119,8 @@ header {
 }
 
 .hero-title {
-  font-family:'Playfair Display',serif; font-size:clamp(26px,6.8vw,36px);
-  font-weight:900; text-align:center; margin:6px 0 10px;
+  font-family:'Playfair Display',serif; font-size:clamp(27px,7vw,39px);
+  font-weight:900; text-align:center; margin:8px 0 12px;
 }
 .hero-title span { color:var(--red); }
 
@@ -153,15 +128,15 @@ header {
   width:100%; background:#fff;
   border:2px solid rgba(217,28,43,0.2);
   border-radius:20px; overflow:hidden;
-  box-shadow:0 10px 24px rgba(15,23,42,0.08);
-  margin-bottom:10px;
+  box-shadow:0 12px 30px rgba(15,23,42,0.09);
+  margin-bottom:12px;
 }
 .ribbon-top {
   height:8px;
   background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 20px,var(--red) 20px 34px);
 }
-.pack-body { padding:12px 14px; }
-.pack-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; }
+.pack-body { padding:14px 16px; }
+.pack-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
 .pack-label {
   font-size:9.5px; font-weight:900; letter-spacing:1px;
   color:var(--red); background:#fff1f2; padding:4px 8px; border-radius:20px;
@@ -172,31 +147,31 @@ header {
 .stock-low { background:#fef3c7; color:#92400e; }
 .stock-out { background:#fee2e2; color:#991b1b; }
 
-.pack-title { font-size:18px; font-weight:900; }
-.pack-sub { font-size:11.5px; color:var(--muted); font-weight:600; margin-top:2px; }
+.pack-title { font-size:19px; font-weight:900; }
+.pack-sub { font-size:12px; color:var(--muted); font-weight:600; margin-top:3px; }
 
-.pack-features { display:flex; flex-wrap:wrap; gap:5px; margin:8px 0; }
+.pack-features { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
 .feat-chip {
-  font-size:10px; font-weight:800; color:#1e293b;
+  font-size:10.5px; font-weight:800; color:#1e293b;
   background:#f1f5f9; border:1px solid #e2e8f0;
-  padding:3px 7px; border-radius:7px;
+  padding:4px 8px; border-radius:8px;
 }
 
 .pack-bottom {
   display:flex; justify-content:space-between; align-items:center;
-  padding-top:9px; border-top:1px dashed rgba(217,28,43,0.22);
+  padding-top:10px; border-top:1px dashed rgba(217,28,43,0.22);
 }
 .price-line { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
-.mrp { text-decoration:line-through; color:#94a3b8; font-size:13px; font-weight:700; }
-.pack-price { font-size:19px; font-weight:900; color:var(--red); }
+.mrp { text-decoration:line-through; color:#94a3b8; font-size:13.5px; font-weight:700; }
+.pack-price { font-size:20px; font-weight:900; color:var(--red); }
 .disc-pill {
   font-size:10px; font-weight:900; color:#166534;
   background:#dcfce7; padding:2px 7px; border-radius:20px;
 }
-.flake-price-note { font-size:11px; font-weight:800; color:#0369a1; margin-top:2px; }
+.flake-price-note { font-size:11px; font-weight:800; color:#0369a1; margin-top:3px; }
 
 .stepper {
-  display:flex; align-items:center; gap:7px;
+  display:flex; align-items:center; gap:8px;
   background:#fff1f2; border:1px solid rgba(217,28,43,0.28);
   padding:4px; border-radius:11px;
 }
@@ -206,20 +181,20 @@ header {
   touch-action: manipulation;
 }
 .step-btn:disabled { background:#cbd5e1; color:#64748b; }
-.qty-num { min-width:20px; text-align:center; font-size:15px; font-weight:900; }
+.qty-num { min-width:22px; text-align:center; font-size:15.5px; font-weight:900; }
 
 .payment-mode-card {
   width:100%; max-width:430px;
   background:#fff;
   border:1.5px solid rgba(217,28,43,0.28);
   border-radius:16px;
-  padding:9px 11px;
+  padding:10px 12px;
   margin-top:4px;
   box-shadow:0 6px 16px rgba(15,23,42,0.06);
 }
 .payment-mode-title {
-  font-size:10.5px; font-weight:900; letter-spacing:1px;
-  color:var(--red); text-align:center; margin-bottom:7px;
+  font-size:11px; font-weight:900; letter-spacing:1px;
+  color:var(--red); text-align:center; margin-bottom:8px;
   text-transform:uppercase;
 }
 .currency-toggle {
@@ -230,18 +205,19 @@ header {
   background:#f8fafc;
   color:#334155;
   font-family:inherit;
-  font-size:12px;
+  font-size:12.5px;
   font-weight:900;
-  padding:8px 6px;
+  padding:10px 8px;
   border-radius:12px;
   cursor:pointer;
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:2px;
+  transition:all 0.18s ease;
   touch-action: manipulation;
 }
-.curr-btn span { font-size:9px; font-weight:700; opacity:0.8; }
+.curr-btn span { font-size:9.5px; font-weight:700; opacity:0.8; }
 .curr-btn.active {
   background:linear-gradient(125deg,#ff3344,#d91c2b);
   color:#fff; border-color:#d91c2b;
@@ -252,29 +228,29 @@ header {
 .cart-bar {
   width:100%; max-width:430px;
   background:var(--dark); color:#fff;
-  border-radius:16px; padding:11px 13px;
+  border-radius:16px; padding:12px 14px;
   display:flex; justify-content:space-between; align-items:center;
-  margin-top:8px; box-shadow:0 10px 22px rgba(15,23,42,0.25);
+  margin-top:9px; box-shadow:0 10px 22px rgba(15,23,42,0.25);
 }
 .cart-left small { font-size:9.5px; color:#94a3b8; letter-spacing:0.9px; font-weight:800; }
-.cart-total { font-size:18px; font-weight:900; color:#fde047; margin-top:2px; }
+.cart-total { font-size:19px; font-weight:900; color:#fde047; margin-top:2px; }
 
 .checkout-btn {
   border:none; color:#fff;
   background:linear-gradient(125deg,#ff3344,#d91c2b 65%,#a80d1b);
-  padding:11px 15px; border-radius:12px;
-  font-size:12px; font-weight:900; cursor:pointer;
+  padding:12px 16px; border-radius:12px;
+  font-size:12.5px; font-weight:900; cursor:pointer;
   touch-action: manipulation;
 }
 .checkout-btn:disabled { opacity:0.45; }
 
-.section-title { font-family:'Playfair Display',serif; font-size:25px; font-weight:900; margin-top:4px; }
-.section-sub { color:var(--muted); font-size:12px; text-align:center; margin:4px 0 10px; }
+.section-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; margin-top:4px; }
+.section-sub { color:var(--muted); font-size:12px; text-align:center; margin:4px 0 12px; }
 
 .orders-gift-wrapper {
   width:100%; background:#fff; border:2px solid rgba(217,28,43,0.22);
-  border-radius:20px; overflow:hidden; box-shadow:0 10px 24px rgba(15,23,42,0.08);
-  margin-top:8px;
+  border-radius:20px; overflow:hidden; box-shadow:0 12px 30px rgba(15,23,42,0.09);
+  margin-top:10px;
 }
 .orders-box-header {
   padding:12px 15px; background:linear-gradient(120deg,var(--red),var(--dark-red));
@@ -303,16 +279,16 @@ header {
 
 .panel-card {
   width:100%; background:#fff; border:1.5px solid rgba(217,28,43,0.2);
-  border-radius:18px; padding:14px; margin-bottom:10px;
+  border-radius:18px; padding:15px; margin-bottom:11px;
   box-shadow:0 8px 20px rgba(15,23,42,0.06);
 }
 .flake-balance-box {
   display:flex; justify-content:space-between; align-items:center;
   background:linear-gradient(135deg,#e0f2fe,#f0f9ff);
-  border:1px solid #7dd3fc; border-radius:14px; padding:12px;
-  margin-bottom:10px;
+  border:1px solid #7dd3fc; border-radius:14px; padding:13px;
+  margin-bottom:11px;
 }
-.flake-big { font-size:23px; font-weight:900; color:#0369a1; }
+.flake-big { font-size:24px; font-weight:900; color:#0369a1; }
 
 .progress-bar-bg {
   width:100%; height:11px; background:#e2e8f0; border-radius:20px; overflow:hidden; margin:9px 0 5px;
@@ -329,18 +305,18 @@ header {
   touch-action: manipulation;
 }
 
-/* FIXED: bottom nav always visible */
 .bottom-nav {
-  width:100%; max-width:430px; margin:4px auto 0; padding:4px;
-  background:rgba(255,255,255,0.96); border:1px solid rgba(217,28,43,0.22);
-  border-radius:30px; display:flex; justify-content:space-between;
-  flex-shrink:0; z-index:30; position:relative;
-  box-shadow:0 6px 18px rgba(15,23,42,0.1);
+  width:100%; max-width:430px; margin:5px auto 2px; padding:4px;
+  background:rgba(255,255,255,0.94); border:1px solid rgba(217,28,43,0.22);
+  border-radius:30px; display:flex; justify-content:space-between; flex-shrink:0;
+  z-index: 20;
+  position: relative;
 }
 .nav-pill {
   flex:1; border:none; background:transparent; color:#64748b;
-  font-family:inherit; font-size:10.5px; font-weight:800; padding:8px 2px;
-  border-radius:24px; cursor:pointer; touch-action: manipulation;
+  font-family:inherit; font-size:10.5px; font-weight:800; padding:9px 2px;
+  border-radius:24px; cursor:pointer; transition:all 0.22s ease;
+  touch-action: manipulation;
 }
 .nav-pill.active { background:linear-gradient(120deg,var(--red),#a80d1b); color:#fff; }
 
@@ -484,7 +460,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
               <small>TOTAL CART</small>
               <div class="cart-total" id="cartTotal">⭐ 0 Stars</div>
             </div>
-            <button type="button" id="buyBtn" class="checkout-btn" onclick="checkoutCart()" disabled>SELECT PACKS</button>
+            <button type="button" id="buyBtn" class="checkout-btn" onclick="checkoutCart()">SELECT PACKS</button>
           </div>
         </div>
       </section>
@@ -510,7 +486,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
         <div class="slide-inner">
           <div class="tag">❄️ SNOWFLAKES & REFERRALS</div>
           <h2 class="section-title" data-i18n="flakesTitle">Snowflakes</h2>
-          <div class="panel-card" style="margin-top:8px;">
+          <div class="panel-card" style="margin-top:10px;">
             <div class="flake-balance-box">
               <div>
                 <small style="font-size:10.5px;font-weight:800;color:#0369a1;">YOUR BALANCE</small>
@@ -527,4 +503,14 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
               <button type="button" class="topup-btn" onclick="openBotCmd('topup_10')">+10 ❄️ (10⭐)</button>
               <button type="button" class="topup-btn" onclick="openBotCmd('topup_25')">+25 ❄️ (25⭐)</button>
               <button type="button" class="topup-btn" onclick="openBotCmd('topup_50')">+50 ❄️ (50⭐)</button>
-              <button type="button" cl
+              <button type="button" class="topup-btn" onclick="openBotCmd('topup_100')">+100 ❄️ (100⭐)</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 style="font-size:15.5px;font-weight:900;margin-bottom:6px;">🎁 Refer & Earn 10 ❄️</h3>
+            <p style="font-size:12px;color:#475569;line-height:1.5;">
+              Invite 3 friends using your link and get <b>+10 ❄️ Snowflakes</b> automatically. Repeat unlimited times!
+            </p>
+            <div style="margin-top:9px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;">
+              <span>Progress: <span i
