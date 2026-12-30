@@ -8,7 +8,7 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
 
-/* Hide Netlify watermark badge */
+/* Hide Netlify watermark badge safely */
 #netlify-badge,
 #netlify-badge-frame,
 .netlify-badge,
@@ -48,7 +48,9 @@ body[dir="rtl"] { direction: rtl; }
 
 .app {
   position:relative; z-index:3;
-  width:100%; height:100vh; height:100dvh;
+  width:100%;
+  height:100vh;
+  height:100dvh;
   display:flex; flex-direction:column;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 8px);
@@ -318,10 +320,7 @@ header {
   touch-action: manipulation;
 }
 
-/* Leaderboard styles */
-.lb-list {
-  display:flex; flex-direction:column; gap:7px; margin-top:6px;
-}
+.lb-list { display:flex; flex-direction:column; gap:7px; margin-top:6px; }
 .lb-row {
   display:flex; align-items:center; justify-content:space-between;
   background:#f8fafc; border:1px solid #e2e8f0;
@@ -368,9 +367,104 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
   padding:24px; text-align:center;
 }
 .maintenance-overlay.show { display:flex; }
+
+/* ===== VIP FORCE-JOIN OVERLAY ===== */
+.vip-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(15, 23, 42, 0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.vip-gate.show { display: flex; }
+
+.vip-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border: 2px solid rgba(217, 28, 43, 0.35);
+  border-radius: 22px;
+  padding: 22px 18px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.vip-icon { font-size: 46px; margin-bottom: 6px; }
+.vip-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 23px;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+.vip-card p {
+  font-size: 12px;
+  color: #475569;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
+.vip-perks {
+  text-align: left;
+  background: #fff7f7;
+  border: 1px solid rgba(217, 28, 43, 0.2);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+.vip-btn {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  margin-bottom: 8px;
+  touch-action: manipulation;
+}
+.vip-btn.join {
+  background: linear-gradient(125deg, #ff3344, #d91c2b 65%, #a80d1b);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(217, 28, 43, 0.35);
+}
+.vip-btn.verify {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1.5px solid #cbd5e1;
+}
 </style>
 </head>
 <body>
+
+<div class="vip-gate" id="vipGate">
+  <div class="vip-card">
+    <div class="vip-icon">🎅🔒</div>
+    <h2>SleighKing VIP Lounge</h2>
+    <p>Join our community to unlock the Christmas Store and exclusive member deals.</p>
+
+    <div class="vip-perks">
+      🎄 Full store checkout access<br>
+      ❄️ Member-only Snowflake discounts<br>
+      ⚡ Early restock & drop alerts<br>
+      🎁 Free referral rewards
+    </div>
+
+    <button type="button" class="vip-btn join" onclick="openVipChannel()">
+      📢 Join @tradestationcpm2
+    </button>
+    <button type="button" class="vip-btn verify" onclick="verifyVip()">
+      ✅ I've Joined — Verify
+    </button>
+  </div>
+</div>
 
 <div class="maintenance-overlay" id="maintenanceOverlay">
   <div style="font-size:46px;">🛠️❄️</div>
@@ -557,7 +651,6 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
             </button>
           </div>
 
-          <!-- LEADERBOARD -->
           <div class="panel-card">
             <h3 style="font-size:15.5px;font-weight:900;margin-bottom:4px;">🏆 Top Referrers</h3>
             <p style="font-size:11.5px;color:#64748b;margin-bottom:8px;">
@@ -649,6 +742,7 @@ let userFlakes = 0;
 let userOrders = [];
 let refCount = 0;
 let leaderboard = [];
+let isVipLocked = false;
 
 function haptic(t="light"){ try{ tg?.HapticFeedback?.impactOccurred(t); }catch(e){} }
 let toastTimer;
@@ -759,6 +853,23 @@ function openSupport(){
   else window.location.href = url;
 }
 
+function openVipChannel(){
+  haptic();
+  const url = "https://t.me/tradestationcpm2";
+  if (tg) tg.openTelegramLink(url);
+  else window.location.href = url;
+}
+
+async function verifyVip(){
+  haptic("medium");
+  await syncState();
+  if (isVipLocked) {
+    showToast("❌ Still not detected — join @tradestationcpm2 first");
+  } else {
+    showToast("✅ VIP Access Unlocked!");
+  }
+}
+
 function shareReferral(){
   const uid = tg?.initDataUnsafe?.user?.id || "";
   const uname = (tg?.initDataUnsafe?.user?.first_name || "Player").replace(/_/g, " ").slice(0, 20);
@@ -812,6 +923,15 @@ async function syncState(){
     if (typeof data.stock1 === "number") packs[1].stock = data.stock1;
     if (typeof data.stock2 === "number") packs[2].stock = data.stock2;
     if (data.settings) settings = data.settings;
+
+    if (data.locked) {
+      isVipLocked = true;
+      document.getElementById("vipGate").classList.add("show");
+    } else {
+      isVipLocked = false;
+      document.getElementById("vipGate").classList.remove("show");
+    }
+
     if (typeof data.snowflakes === "number") {
       userFlakes = data.snowflakes;
       document.getElementById("headerFlakes").innerText = "❄️ " + userFlakes;
@@ -949,6 +1069,7 @@ viewport.addEventListener("touchmove", e => {
   }
 
   if (axisLock !== "horizontal") return;
+
   if (e.cancelable) e.preventDefault();
 
   const offset = -(currentSlide * 20) + (dx / viewport.clientWidth) * 100;
@@ -966,6 +1087,7 @@ viewport.addEventListener("touchend", () => {
     else if (dx > 55 && currentSlide > 0) goToSlide(currentSlide - 1);
     else goToSlide(currentSlide);
   }
+
   axisLock = null;
 });
 
@@ -980,23 +1102,37 @@ viewport.addEventListener("touchcancel", () => {
 viewport.addEventListener("mousedown", e => {
   if (e.button !== 0) return;
   if (isInteractiveTarget(e.target)) return;
-  startX = e.clientX; startY = e.clientY;
-  currentX = startX; currentY = startY;
-  isDragging = true; axisLock = null;
+
+  startX = e.clientX;
+  startY = e.clientY;
+  currentX = startX;
+  currentY = startY;
+  isDragging = true;
+  axisLock = null;
 });
 
 window.addEventListener("mousemove", e => {
   if (!isDragging) return;
-  currentX = e.clientX; currentY = e.clientY;
-  const dx = currentX - startX, dy = currentY - startY;
+
+  currentX = e.clientX;
+  currentY = e.clientY;
+  const dx = currentX - startX;
+  const dy = currentY - startY;
   const absX = Math.abs(dx), absY = Math.abs(dy);
 
   if (!axisLock) {
     if (absX < 14 && absY < 14) return;
-    if (absX > absY * 1.4) { axisLock = "horizontal"; track.classList.add("dragging"); }
-    else if (absY > absX * 1.1) { axisLock = "vertical"; return; }
-    else return;
+    if (absX > absY * 1.4) {
+      axisLock = "horizontal";
+      track.classList.add("dragging");
+    } else if (absY > absX * 1.1) {
+      axisLock = "vertical";
+      return;
+    } else {
+      return;
+    }
   }
+
   if (axisLock !== "horizontal") return;
   const offset = -(currentSlide * 20) + (dx / viewport.clientWidth) * 100;
   track.style.transform = `translateX(${offset}%)`;
@@ -1013,6 +1149,7 @@ window.addEventListener("mouseup", () => {
     else if (dx > 55 && currentSlide > 0) goToSlide(currentSlide - 1);
     else goToSlide(currentSlide);
   }
+
   axisLock = null;
 });
 
