@@ -67,6 +67,7 @@ header {
   width:31px; height:31px; border-radius:50%;
   background:linear-gradient(135deg,var(--red),var(--dark-red));
   color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px;
+  box-shadow: 0 4px 12px rgba(217,28,43,.35), inset 0 1px 0 rgba(255,255,255,.35);
 }
 .logo { font-size:19px; font-weight:900; letter-spacing:-0.7px; }
 .logo span { color:var(--red); }
@@ -77,22 +78,27 @@ header {
   border:1px solid rgba(217,28,43,0.28); background:#fff; color:var(--dark);
   font-family:inherit; font-size:11.5px; font-weight:800;
   padding:6px 9px; border-radius:20px; outline:none;
+  box-shadow: 0 2px 6px rgba(15,23,42,.05);
 }
 
 .flake-chip {
   font-size:11.5px; font-weight:900; color:#0369a1;
   background:#e0f2fe; border:1px solid #7dd3fc;
   padding:6px 10px; border-radius:20px;
+  box-shadow: 0 3px 10px rgba(2,132,199,.14);
 }
 
 .ticker-wrap {
   width:100%; max-width:480px; margin:5px auto 3px;
   height:28px; overflow:hidden;
-  background:rgba(255,255,255,0.9);
+  background:rgba(255,255,255,0.92);
   border:1px solid rgba(217,28,43,0.22);
   border-radius:20px; display:flex; align-items:center;
   padding:0 11px; flex-shrink:0;
   font-size:11.5px; font-weight:800; color:var(--red);
+  box-shadow: 0 4px 14px rgba(15,23,42,.05);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
 }
 .ticker-move { display:inline-block; white-space:nowrap; animation:ticker 18s linear infinite; }
 @keyframes ticker { 0%{transform:translateX(100%)} 100%{transform:translateX(-100%)} }
@@ -126,6 +132,25 @@ header {
   display:flex; flex-direction:column; align-items:center;
 }
 
+/* Staggered slide entrance */
+@keyframes fadeUp {
+  from { opacity:0; transform: translateY(12px); }
+  to { opacity:1; transform: translateY(0); }
+}
+.slide.active .slide-inner > * {
+  animation: fadeUp .42s cubic-bezier(.22,1,.36,1) both;
+}
+.slide.active .slide-inner > *:nth-child(1){ animation-delay:.02s; }
+.slide.active .slide-inner > *:nth-child(2){ animation-delay:.06s; }
+.slide.active .slide-inner > *:nth-child(3){ animation-delay:.10s; }
+.slide.active .slide-inner > *:nth-child(4){ animation-delay:.14s; }
+.slide.active .slide-inner > *:nth-child(5){ animation-delay:.18s; }
+.slide.active .slide-inner > *:nth-child(6){ animation-delay:.22s; }
+.slide.active .slide-inner > *:nth-child(7){ animation-delay:.26s; }
+.slide.active .slide-inner > *:nth-child(8){ animation-delay:.30s; }
+.slide.active .slide-inner > *:nth-child(9){ animation-delay:.34s; }
+.slide.active .slide-inner > *:nth-child(10){ animation-delay:.38s; }
+
 .tag {
   color:var(--red); background:rgba(217,28,43,0.09);
   border:1px solid rgba(217,28,43,0.25);
@@ -143,14 +168,21 @@ header {
   width:100%; background:#fff;
   border:2px solid rgba(217,28,43,0.2);
   border-radius:20px; overflow:hidden;
-  box-shadow:0 12px 30px rgba(15,23,42,0.09);
+  box-shadow: 0 14px 34px rgba(15,23,42,0.11), inset 0 1px 0 #fff;
   margin-bottom:12px;
+  position: relative;
+}
+.pack-card::after {
+  content:"";
+  position:absolute; inset:0;
+  background: linear-gradient(180deg, rgba(255,255,255,.55), transparent 38%);
+  pointer-events:none;
 }
 .ribbon-top {
   height:8px;
   background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 20px,var(--red) 20px 34px);
 }
-.pack-body { padding:14px 16px; }
+.pack-body { padding:14px 16px; position:relative; z-index:1; }
 .pack-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
 .pack-label {
   font-size:9.5px; font-weight:900; letter-spacing:1px;
@@ -159,8 +191,14 @@ header {
 }
 .stock-badge { font-size:10px; font-weight:800; padding:4px 9px; border-radius:20px; }
 .stock-high { background:#dcfce7; color:#166534; }
-.stock-low { background:#fef3c7; color:#92400e; }
+.stock-high::before { content:"● "; font-size:7px; vertical-align:1px; }
+.stock-low { background:#fef3c7; color:#92400e; animation: pulseLow 1.7s ease-in-out infinite; }
 .stock-out { background:#fee2e2; color:#991b1b; }
+
+@keyframes pulseLow {
+  0%,100% { box-shadow: 0 0 0 0 rgba(217,119,6,0); }
+  50% { box-shadow: 0 0 0 4px rgba(217,119,6,.16); }
+}
 
 .pack-title { font-size:19px; font-weight:900; }
 .pack-sub { font-size:12px; color:var(--muted); font-weight:600; margin-top:3px; }
@@ -170,6 +208,7 @@ header {
   font-size:10.5px; font-weight:800; color:#1e293b;
   background:#f1f5f9; border:1px solid #e2e8f0;
   padding:4px 8px; border-radius:8px;
+  box-shadow: inset 0 1px 0 #fff;
 }
 
 .pack-bottom {
@@ -181,7 +220,9 @@ header {
 .pack-price { font-size:20px; font-weight:900; color:var(--red); }
 .disc-pill {
   font-size:10px; font-weight:900; color:#166534;
-  background:#dcfce7; padding:2px 7px; border-radius:20px;
+  background:linear-gradient(180deg,#dcfce7,#bbf7d0);
+  padding:2px 7px; border-radius:20px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
 }
 .flake-price-note { font-size:11px; font-weight:800; color:#0369a1; margin-top:3px; }
 
@@ -189,14 +230,55 @@ header {
   display:flex; align-items:center; gap:8px;
   background:#fff1f2; border:1px solid rgba(217,28,43,0.28);
   padding:4px; border-radius:11px;
+  box-shadow: inset 0 1px 3px rgba(217,28,43,.08);
 }
-.step-btn {
-  width:32px; height:32px; border-radius:9px; border:none;
-  background:var(--red); color:#fff; font-size:18px; font-weight:900; cursor:pointer;
+
+/* Tactile base */
+.tactile {
+  position: relative;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .2s ease, filter .15s ease;
   touch-action: manipulation;
 }
-.step-btn:disabled { background:#cbd5e1; color:#64748b; }
-.qty-num { min-width:22px; text-align:center; font-size:15.5px; font-weight:900; }
+.tactile:active:not(:disabled) {
+  transform: scale(.94);
+  filter: brightness(1.05);
+}
+.nav-pill.tactile:active { transform: scale(.92); }
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  transform: scale(0);
+  opacity: .9;
+  pointer-events: none;
+  animation: rippleAnim .55s ease-out forwards;
+}
+.ripple-light { background: rgba(255,255,255,.46); }
+.ripple-dark { background: rgba(217,28,43,.18); }
+@keyframes rippleAnim { to { transform: scale(2.6); opacity: 0; } }
+
+.step-btn {
+  width:32px; height:32px; border-radius:9px; border:none;
+  background:linear-gradient(180deg,#ff4455,#d91c2b);
+  color:#fff; font-size:18px; font-weight:900; cursor:pointer;
+  box-shadow: 0 4px 10px rgba(217,28,43,.3), inset 0 1px 0 rgba(255,255,255,.35);
+  touch-action: manipulation;
+}
+.step-btn:disabled {
+  background:#cbd5e1; color:#64748b; box-shadow:none;
+}
+.qty-num {
+  min-width:22px; text-align:center; font-size:15.5px; font-weight:900;
+  display:inline-block;
+}
+.qty-num.pop { animation: qtyPop .3s cubic-bezier(.34,1.56,.64,1); }
+@keyframes qtyPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
 
 .payment-mode-card {
   width:100%; max-width:430px;
@@ -205,7 +287,7 @@ header {
   border-radius:16px;
   padding:10px 12px;
   margin-top:4px;
-  box-shadow:0 6px 16px rgba(15,23,42,0.06);
+  box-shadow: 0 8px 22px rgba(15,23,42,.07), inset 0 1px 0 #fff;
 }
 .payment-mode-title {
   font-size:11px; font-weight:900; letter-spacing:1px;
@@ -229,23 +311,25 @@ header {
   flex-direction:column;
   align-items:center;
   gap:2px;
-  transition:all 0.18s ease;
-  touch-action: manipulation;
+  box-shadow: inset 0 1px 0 #fff;
 }
 .curr-btn span { font-size:9.5px; font-weight:700; opacity:0.8; }
 .curr-btn.active {
   background:linear-gradient(125deg,#ff3344,#d91c2b);
   color:#fff; border-color:#d91c2b;
-  box-shadow:0 5px 14px rgba(217,28,43,0.32);
+  box-shadow: 0 6px 16px rgba(217,28,43,0.36), inset 0 1px 0 rgba(255,255,255,.35);
+  transform: translateY(-1px);
 }
 .curr-btn.active span { opacity:0.95; }
 
 .cart-bar {
   width:100%; max-width:430px;
-  background:var(--dark); color:#fff;
+  background:linear-gradient(145deg,#111c33,#0b1324);
+  color:#fff;
   border-radius:16px; padding:12px 14px;
   display:flex; justify-content:space-between; align-items:center;
-  margin-top:9px; box-shadow:0 10px 22px rgba(15,23,42,0.25);
+  margin-top:9px;
+  box-shadow: 0 14px 30px rgba(15,23,42,0.32), inset 0 1px 0 rgba(255,255,255,.08);
 }
 .cart-left small { font-size:9.5px; color:#94a3b8; letter-spacing:0.9px; font-weight:800; }
 .cart-total { font-size:19px; font-weight:900; color:#fde047; margin-top:2px; }
@@ -255,16 +339,25 @@ header {
   background:linear-gradient(125deg,#ff3344,#d91c2b 65%,#a80d1b);
   padding:12px 16px; border-radius:12px;
   font-size:12.5px; font-weight:900; cursor:pointer;
-  touch-action: manipulation;
+  box-shadow: 0 8px 20px rgba(217,28,43,.4), inset 0 1px 0 rgba(255,255,255,.35);
+  text-shadow: 0 1px 2px rgba(0,0,0,.18);
 }
-.checkout-btn:disabled { opacity:0.45; }
+.checkout-btn:not(:disabled) {
+  animation: ctaPulse 2.4s ease-in-out infinite;
+}
+@keyframes ctaPulse {
+  0%,100% { box-shadow: 0 8px 20px rgba(217,28,43,.38), inset 0 1px 0 rgba(255,255,255,.35); }
+  50% { box-shadow: 0 10px 28px rgba(217,28,43,.62), inset 0 1px 0 rgba(255,255,255,.35); }
+}
+.checkout-btn:disabled { opacity:0.45; animation:none; }
 
 .section-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; margin-top:4px; }
 .section-sub { color:var(--muted); font-size:12px; text-align:center; margin:4px 0 12px; }
 
 .orders-gift-wrapper {
   width:100%; background:#fff; border:2px solid rgba(217,28,43,0.22);
-  border-radius:20px; overflow:hidden; box-shadow:0 12px 30px rgba(15,23,42,0.09);
+  border-radius:20px; overflow:hidden;
+  box-shadow: 0 14px 34px rgba(15,23,42,0.1), inset 0 1px 0 #fff;
   margin-top:10px;
 }
 .orders-box-header {
@@ -275,10 +368,14 @@ header {
 .refresh-btn {
   border:none; background:rgba(255,255,255,0.22); color:#fff;
   padding:5px 10px; border-radius:18px; font-size:10.5px; font-weight:800; cursor:pointer;
-  touch-action: manipulation;
 }
 .orders-list { padding:12px; display:flex; flex-direction:column; gap:9px; }
-.order-gift-item { background:#fff7f7; border:1px solid rgba(217,28,43,0.2); border-radius:13px; padding:10px 12px; }
+.order-gift-item {
+  background:#fff7f7; border:1px solid rgba(217,28,43,0.2);
+  border-radius:13px; padding:10px 12px;
+  box-shadow: inset 0 1px 0 #fff;
+  animation: fadeUp .35s both;
+}
 .order-account-box {
   background:#fff; border:1px dashed rgba(217,28,43,0.4);
   padding:8px 10px; border-radius:8px; font-family:monospace;
@@ -289,35 +386,46 @@ header {
   border:none; background:var(--red); color:#fff;
   font-family:inherit; font-size:10px; font-weight:800;
   padding:5px 8px; border-radius:6px; cursor:pointer;
-  touch-action: manipulation;
+  box-shadow: 0 3px 8px rgba(217,28,43,.28);
 }
 
 .panel-card {
   width:100%; background:#fff; border:1.5px solid rgba(217,28,43,0.2);
   border-radius:18px; padding:15px; margin-bottom:11px;
-  box-shadow:0 8px 20px rgba(15,23,42,0.06);
+  box-shadow: 0 10px 26px rgba(15,23,42,.07), inset 0 1px 0 #fff;
 }
 .flake-balance-box {
   display:flex; justify-content:space-between; align-items:center;
   background:linear-gradient(135deg,#e0f2fe,#f0f9ff);
   border:1px solid #7dd3fc; border-radius:14px; padding:13px;
   margin-bottom:11px;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 12px rgba(2,132,199,.1);
 }
 .flake-big { font-size:24px; font-weight:900; color:#0369a1; }
 
 .progress-bar-bg {
   width:100%; height:11px; background:#e2e8f0; border-radius:20px; overflow:hidden; margin:9px 0 5px;
+  box-shadow: inset 0 1px 2px rgba(15,23,42,.12);
 }
 .progress-bar-fill {
-  height:100%; background:linear-gradient(90deg,#38bdf8,#0284c7); border-radius:20px;
+  height:100%;
+  background:linear-gradient(90deg,#38bdf8,#0284c7,#38bdf8);
+  background-size:200% 100%;
+  animation: barShine 2.2s linear infinite;
+  border-radius:20px;
   transition:width 0.3s ease;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45);
+}
+@keyframes barShine {
+  0% { background-position:200% 0; }
+  100% { background-position:-200% 0; }
 }
 
 .topup-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:9px; }
 .topup-btn {
   border:1px solid #7dd3fc; background:#f0f9ff; color:#0369a1;
   padding:10px; border-radius:11px; font-size:12px; font-weight:900; cursor:pointer;
-  touch-action: manipulation;
+  box-shadow: 0 4px 10px rgba(3,105,161,.12), inset 0 1px 0 #fff;
 }
 
 .lb-list { display:flex; flex-direction:column; gap:7px; margin-top:6px; }
@@ -325,6 +433,8 @@ header {
   display:flex; align-items:center; justify-content:space-between;
   background:#f8fafc; border:1px solid #e2e8f0;
   padding:9px 11px; border-radius:12px; gap:8px;
+  animation: fadeUp .35s both;
+  box-shadow: inset 0 1px 0 #fff;
 }
 .lb-row.top1 { background:linear-gradient(90deg,#fef9c3,#fff); border-color:#fde047; }
 .lb-row.top2 { background:linear-gradient(90deg,#f1f5f9,#fff); border-color:#cbd5e1; }
@@ -339,17 +449,21 @@ header {
 
 .bottom-nav {
   width:100%; max-width:430px; margin:5px auto 2px; padding:4px;
-  background:rgba(255,255,255,0.94); border:1px solid rgba(217,28,43,0.22);
+  background:rgba(255,255,255,0.95); border:1px solid rgba(217,28,43,0.22);
   border-radius:30px; display:flex; justify-content:space-between; flex-shrink:0;
   z-index: 20; position: relative;
+  box-shadow: 0 8px 24px rgba(15,23,42,.1), inset 0 1px 0 #fff;
 }
 .nav-pill {
   flex:1; border:none; background:transparent; color:#64748b;
   font-family:inherit; font-size:10.5px; font-weight:800; padding:9px 2px;
-  border-radius:24px; cursor:pointer; transition:all 0.22s ease;
-  touch-action: manipulation;
+  border-radius:24px; cursor:pointer;
 }
-.nav-pill.active { background:linear-gradient(120deg,var(--red),#a80d1b); color:#fff; }
+.nav-pill.active {
+  background:linear-gradient(120deg,var(--red),#a80d1b);
+  color:#fff;
+  box-shadow: 0 5px 14px rgba(217,28,43,.35), inset 0 1px 0 rgba(255,255,255,.3);
+}
 
 footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line-height:1.55; }
 .love-line { color:var(--red); font-weight:800; }
@@ -358,6 +472,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
   position:fixed; left:50%; bottom:68px; transform:translateX(-50%) translateY(18px);
   background:#0f172a; color:#fff; padding:10px 15px; border-radius:12px;
   font-size:12px; font-weight:700; opacity:0; pointer-events:none; transition:0.25s; z-index:99;
+  box-shadow: 0 10px 30px rgba(0,0,0,.35);
 }
 .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
 
@@ -381,6 +496,13 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
   padding: 20px;
 }
 .vip-gate.show { display: flex; }
+.vip-gate.show .vip-card {
+  animation: vipPop .4s cubic-bezier(.22,1,.36,1);
+}
+@keyframes vipPop {
+  from { opacity:0; transform: scale(.9) translateY(10px); }
+  to { opacity:1; transform: scale(1) translateY(0); }
+}
 
 .vip-card {
   width: 100%;
@@ -390,7 +512,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
   border-radius: 22px;
   padding: 22px 18px;
   text-align: center;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 #fff;
 }
 .vip-icon { font-size: 46px; margin-bottom: 6px; }
 .vip-card h2 {
@@ -428,17 +550,23 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
   font-weight: 900;
   cursor: pointer;
   margin-bottom: 8px;
-  touch-action: manipulation;
 }
 .vip-btn.join {
   background: linear-gradient(125deg, #ff3344, #d91c2b 65%, #a80d1b);
   color: #fff;
-  box-shadow: 0 8px 20px rgba(217, 28, 43, 0.35);
+  box-shadow: 0 8px 20px rgba(217, 28, 43, 0.35), inset 0 1px 0 rgba(255,255,255,.35);
+  text-shadow: 0 1px 2px rgba(0,0,0,.18);
+  animation: vipPulse 2.2s ease-in-out infinite;
+}
+@keyframes vipPulse {
+  0%,100% { box-shadow: 0 8px 20px rgba(217,28,43,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+  50% { box-shadow: 0 10px 30px rgba(217,28,43,.65), inset 0 1px 0 rgba(255,255,255,.35); }
 }
 .vip-btn.verify {
   background: #f1f5f9;
   color: #0f172a;
   border: 1.5px solid #cbd5e1;
+  box-shadow: inset 0 1px 0 #fff;
 }
 </style>
 </head>
@@ -457,10 +585,10 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
       🎁 Free referral rewards
     </div>
 
-    <button type="button" class="vip-btn join" onclick="openVipChannel()">
+    <button type="button" class="vip-btn join tactile" onclick="openVipChannel()">
       📢 Join @tradestationcpm2
     </button>
-    <button type="button" class="vip-btn verify" onclick="verifyVip()">
+    <button type="button" class="vip-btn verify tactile ripple-dark" onclick="verifyVip()">
       ✅ I've Joined — Verify
     </button>
   </div>
@@ -499,7 +627,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
     <div class="slider-track" id="sliderTrack">
 
       <!-- SLIDE 0: STORE -->
-      <section class="slide">
+      <section class="slide active">
         <div class="slide-inner">
           <div class="tag" data-i18n="tag">🎄 CHRISTMAS PACKS</div>
           <h1 class="hero-title" data-i18n="hero">PICK YOUR <br><span>GIFT PACKS.</span></h1>
@@ -527,9 +655,9 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
                   <div class="flake-price-note" id="flakePrice1">❄️ 8 Snowflakes (-20%)</div>
                 </div>
                 <div class="stepper">
-                  <button type="button" class="step-btn" id="minus1" onclick="changeQty(1,-1)">−</button>
+                  <button type="button" class="step-btn tactile" id="minus1" onclick="changeQty(1,-1)">−</button>
                   <span class="qty-num" id="qty1">0</span>
-                  <button type="button" class="step-btn" id="plus1" onclick="changeQty(1,1)">+</button>
+                  <button type="button" class="step-btn tactile" id="plus1" onclick="changeQty(1,1)">+</button>
                 </div>
               </div>
             </div>
@@ -559,9 +687,9 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
                   <div class="flake-price-note" id="flakePrice2">❄️ 40 Snowflakes (-20%)</div>
                 </div>
                 <div class="stepper">
-                  <button type="button" class="step-btn" id="minus2" onclick="changeQty(2,-1)">−</button>
+                  <button type="button" class="step-btn tactile" id="minus2" onclick="changeQty(2,-1)">−</button>
                   <span class="qty-num" id="qty2">0</span>
-                  <button type="button" class="step-btn" id="plus2" onclick="changeQty(2,1)">+</button>
+                  <button type="button" class="step-btn tactile" id="plus2" onclick="changeQty(2,1)">+</button>
                 </div>
               </div>
             </div>
@@ -570,11 +698,11 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
           <div class="payment-mode-card">
             <div class="payment-mode-title">💳 SELECT PAYMENT MODE</div>
             <div class="currency-toggle">
-              <button type="button" class="curr-btn active" id="currStarsBtn" onclick="setCurrency('stars')">
+              <button type="button" class="curr-btn active tactile" id="currStarsBtn" onclick="setCurrency('stars')">
                 ⭐ Stars
                 <span>Full Price</span>
               </button>
-              <button type="button" class="curr-btn" id="currFlakesBtn" onclick="setCurrency('flakes')">
+              <button type="button" class="curr-btn tactile" id="currFlakesBtn" onclick="setCurrency('flakes')">
                 ❄️ Snowflakes
                 <span>Discount Applied!</span>
               </button>
@@ -586,7 +714,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
               <small>TOTAL CART</small>
               <div class="cart-total" id="cartTotal">⭐ 0 Stars</div>
             </div>
-            <button type="button" id="buyBtn" class="checkout-btn" onclick="checkoutCart()">SELECT PACKS</button>
+            <button type="button" id="buyBtn" class="checkout-btn tactile" onclick="checkoutCart()">SELECT PACKS</button>
           </div>
         </div>
       </section>
@@ -600,7 +728,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
             <div class="ribbon-top"></div>
             <div class="orders-box-header">
               <h3>🎁 My Gift Box Orders</h3>
-              <button type="button" class="refresh-btn" onclick="syncState()">↻ Sync</button>
+              <button type="button" class="refresh-btn tactile" onclick="syncState()">↻ Sync</button>
             </div>
             <div class="orders-list" id="ordersList"></div>
           </div>
@@ -619,7 +747,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
                 <small style="font-size:10.5px;font-weight:800;color:#0369a1;">YOUR BALANCE</small>
                 <div class="flake-big" id="flakesBig">0 ❄️</div>
               </div>
-              <button type="button" style="padding:9px 13px;border:none;background:#0284c7;color:#fff;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;touch-action:manipulation;" onclick="openBotCmd('snowflakes')">
+              <button type="button" class="tactile" style="padding:9px 13px;border:none;background:linear-gradient(180deg,#0ea5e9,#0284c7);color:#fff;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;box-shadow:0 4px 12px rgba(2,132,199,.3),inset 0 1px 0 rgba(255,255,255,.35);" onclick="openBotCmd('snowflakes')">
                 + Top Up
               </button>
             </div>
@@ -627,10 +755,10 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
               <b>1 ❄️ Snowflake = 1 ⭐ Star.</b> Top up up to <b>100 ❄️</b> (minimum 10 ❄️) and use Snowflakes to buy packs at a discounted price!
             </p>
             <div class="topup-grid">
-              <button type="button" class="topup-btn" onclick="openBotCmd('topup_10')">+10 ❄️ (10⭐)</button>
-              <button type="button" class="topup-btn" onclick="openBotCmd('topup_25')">+25 ❄️ (25⭐)</button>
-              <button type="button" class="topup-btn" onclick="openBotCmd('topup_50')">+50 ❄️ (50⭐)</button>
-              <button type="button" class="topup-btn" onclick="openBotCmd('topup_100')">+100 ❄️ (100⭐)</button>
+              <button type="button" class="topup-btn tactile ripple-dark" onclick="openBotCmd('topup_10')">+10 ❄️ (10⭐)</button>
+              <button type="button" class="topup-btn tactile ripple-dark" onclick="openBotCmd('topup_25')">+25 ❄️ (25⭐)</button>
+              <button type="button" class="topup-btn tactile ripple-dark" onclick="openBotCmd('topup_50')">+50 ❄️ (50⭐)</button>
+              <button type="button" class="topup-btn tactile ripple-dark" onclick="openBotCmd('topup_100')">+100 ❄️ (100⭐)</button>
             </div>
           </div>
 
@@ -646,7 +774,7 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
             <div class="progress-bar-bg">
               <div class="progress-bar-fill" id="refProgressFill" style="width:0%"></div>
             </div>
-            <button type="button" style="width:100%;margin-top:10px;padding:11px;border:none;border-radius:11px;background:linear-gradient(120deg,#0284c7,#0369a1);color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;touch-action:manipulation;" onclick="shareReferral()">
+            <button type="button" class="tactile" style="width:100%;margin-top:10px;padding:11px;border:none;border-radius:11px;background:linear-gradient(120deg,#0ea5e9,#0369a1);color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;box-shadow:0 6px 16px rgba(2,132,199,.28),inset 0 1px 0 rgba(255,255,255,.3);" onclick="shareReferral()">
               🔗 Share Referral Link
             </button>
           </div>
@@ -691,8 +819,8 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
           <div class="panel-card" style="margin-top:10px;">
             <p style="font-size:12px;line-height:1.55;color:#475569;">Premium Car Parking Multiplayer 2 accounts: Pack 1 (10,000 Coins + KING) and Pack 2 (Camaro ZL1 + Mustang GTD + Ford Focus).</p>
           </div>
-          <button type="button" style="width:100%;margin-bottom:9px;padding:12px;border:1px solid rgba(217,28,43,0.3);background:#fff;color:var(--red);border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation;" onclick="openBotCmd('my_orders')">📦 Open Orders in Bot</button>
-          <button type="button" style="width:100%;margin-bottom:9px;padding:12px;border:1px solid rgba(217,28,43,0.3);background:#fff;color:var(--red);border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;touch-action:manipulation;" onclick="openSupport()">🛠️ Contact Support (@Xyxx_crews)</button>
+          <button type="button" class="tactile ripple-dark" style="width:100%;margin-bottom:9px;padding:12px;border:1px solid rgba(217,28,43,0.3);background:#fff;color:var(--red);border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.06),inset 0 1px 0 #fff;" onclick="openBotCmd('my_orders')">📦 Open Orders in Bot</button>
+          <button type="button" class="tactile ripple-dark" style="width:100%;margin-bottom:9px;padding:12px;border:1px solid rgba(217,28,43,0.3);background:#fff;color:var(--red);border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 12px rgba(15,23,42,.06),inset 0 1px 0 #fff;" onclick="openSupport()">🛠️ Contact Support (@Xyxx_crews)</button>
 
           <footer>
             © 2026 SleighKing • CarsStation CPM2 • Merry Christmas! 🎄<br>
@@ -705,11 +833,11 @@ footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line
   </div>
 
   <nav class="bottom-nav">
-    <button type="button" class="nav-pill active" onclick="goToSlide(0)">🎁 Store</button>
-    <button type="button" class="nav-pill" onclick="goToSlide(1)">📦 Orders</button>
-    <button type="button" class="nav-pill" onclick="goToSlide(2)">❄️ Flakes</button>
-    <button type="button" class="nav-pill" onclick="goToSlide(3)">⚡ Steps</button>
-    <button type="button" class="nav-pill" onclick="goToSlide(4)">❄️ Help</button>
+    <button type="button" class="nav-pill active tactile" onclick="goToSlide(0)">🎁 Store</button>
+    <button type="button" class="nav-pill tactile" onclick="goToSlide(1)">📦 Orders</button>
+    <button type="button" class="nav-pill tactile" onclick="goToSlide(2)">❄️ Flakes</button>
+    <button type="button" class="nav-pill tactile" onclick="goToSlide(3)">⚡ Steps</button>
+    <button type="button" class="nav-pill tactile" onclick="goToSlide(4)">❄️ Help</button>
   </nav>
 </div>
 
@@ -801,6 +929,12 @@ function changeQty(id, delta){
     p.qty--;
   }
   haptic(); updateStockUI(); updateCartTotal();
+  const qEl = document.getElementById("qty" + id);
+  if (qEl) {
+    qEl.classList.remove("pop");
+    void qEl.offsetWidth;
+    qEl.classList.add("pop");
+  }
 }
 
 function setCurrency(mode){
@@ -835,6 +969,12 @@ function checkoutCart(){
   const q1 = packs[1].qty, q2 = packs[2].qty;
   if (q1 + q2 === 0) return;
   haptic("medium");
+  const btn = document.getElementById("buyBtn");
+  const oldTxt = btn.innerText;
+  btn.innerText = "OPENING...";
+  setTimeout(() => {
+    btn.innerText = oldTxt;
+  }, 1200);
   const cmd = currencyMode === "stars" ? ("buy_" + q1 + "_" + q2) : ("payflakes_" + q1 + "_" + q2);
   openBotCmd(cmd);
 }
@@ -893,7 +1033,7 @@ function renderLeaderboard(){
     const topClass = i === 0 ? "top1" : i === 1 ? "top2" : i === 2 ? "top3" : "";
     const rank = i < 3 ? medals[i] : ("#" + (i + 1));
     return `
-      <div class="lb-row ${topClass}">
+      <div class="lb-row ${topClass}" style="animation-delay:${i * 0.03}s">
         <div class="lb-left">
           <span class="lb-rank">${rank}</span>
           <span class="lb-name">${u.name || ("Player " + String(u.user_id || "").slice(-4))}</span>
@@ -989,8 +1129,8 @@ function renderOrders(){
     </div>`;
     return;
   }
-  el.innerHTML = cleanOrders.map(o => `
-    <div class="order-gift-item">
+  el.innerHTML = cleanOrders.map((o, i) => `
+    <div class="order-gift-item" style="animation-delay:${i * 0.03}s">
       <div style="display:flex;justify-content:space-between;font-size:10.5px;font-weight:800;">
         <span style="color:#166534;">🎁 ${o.order_id || "CS-ORDER"}</span>
         <span style="color:#64748b;">${o.date || ""}</span>
@@ -998,7 +1138,7 @@ function renderOrders(){
       <div style="font-size:11.5px;color:#475569;font-weight:700;margin-top:3px;">${o.pack || ""}</div>
       <div class="order-account-box">
         <span>${o.account || "Pending"}</span>
-        <button type="button" class="copy-mini" onclick="copyAcc('${o.account || ""}')">COPY</button>
+        <button type="button" class="copy-mini tactile" onclick="copyAcc('${o.account || ""}')">COPY</button>
       </div>
     </div>
   `).join("");
@@ -1010,10 +1150,47 @@ function copyAcc(txt){
   haptic("medium"); showToast("📋 Copied!");
 }
 
+// ================= RIPPLE / TACTILE FEEDBACK =================
+function spawnRipple(e){
+  const point = e.touches ? e.touches[0] : e;
+  if (!point) return;
+  const target = e.target;
+  if (!target || !target.closest) return;
+  const btn = target.closest(".tactile");
+  if (!btn || btn.disabled) return;
+
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width, rect.height) * 1.25;
+  const span = document.createElement("span");
+
+  const lightBg =
+    btn.classList.contains("ripple-dark") ||
+    btn.classList.contains("topup-btn") ||
+    btn.classList.contains("verify") ||
+    (btn.classList.contains("curr-btn") && !btn.classList.contains("active")) ||
+    (btn.classList.contains("nav-pill") && !btn.classList.contains("active"));
+
+  span.className = "ripple " + (lightBg ? "ripple-dark" : "ripple-light");
+  span.style.width = size + "px";
+  span.style.height = size + "px";
+  span.style.left = (point.clientX - rect.left - size / 2) + "px";
+  span.style.top = (point.clientY - rect.top - size / 2) + "px";
+
+  btn.appendChild(span);
+  span.addEventListener("animationend", () => span.remove());
+}
+if (window.PointerEvent) {
+  document.addEventListener("pointerdown", spawnRipple, { passive: true });
+} else {
+  document.addEventListener("touchstart", spawnRipple, { passive: true });
+  document.addEventListener("mousedown", spawnRipple);
+}
+
 // ================= SAFE SWIPE SLIDER =================
 const track = document.getElementById("sliderTrack");
 const viewport = document.getElementById("sliderViewport");
 const navPills = document.querySelectorAll(".nav-pill");
+const slides = document.querySelectorAll(".slide");
 
 let currentSlide = 0;
 let startX = 0, startY = 0, currentX = 0, currentY = 0;
@@ -1024,6 +1201,7 @@ function goToSlide(idx){
   currentSlide = Math.max(0, Math.min(4, idx));
   track.style.transform = `translateX(-${currentSlide * 20}%)`;
   navPills.forEach((p,i) => p.classList.toggle("active", i === currentSlide));
+  slides.forEach((s,i) => s.classList.toggle("active", i === currentSlide));
   haptic();
   if (currentSlide === 1 || currentSlide === 2) syncState();
 }
