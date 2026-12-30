@@ -1,475 +1,774 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CarsStation CPM2 | Premium Store</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CarsStation CPM2 | Christmas Gift Store</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
 
 :root {
-  --blue: #2685ff;
-  --bg: #070b14;
-  --card: #101827;
-  --muted: #8c9bb3;
+  --christmas-red: #d91c2b;
+  --christmas-dark-red: #9e0b18;
+  --snow-white: #ffffff;
+  --pine-green: #15803d;
+  --gold: #d97706;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
 }
 
-body {
-  background: var(--bg);
-  color: white;
-  font-family: 'Inter', sans-serif;
-  min-height: 100vh;
-  overflow-x: hidden;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  width: 420px;
-  height: 420px;
-  background: #1265e8;
-  filter: blur(180px);
-  opacity: .17;
-  top: -180px;
-  right: -120px;
-  pointer-events: none;
-}
-
-header {
-  max-width: 1100px;
-  margin: auto;
-  padding: 24px 22px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: var(--blue);
-}
-
-.status {
-  font-size: 11px;
-  color: #6ce4a1;
-  border: 1px solid #24563f;
-  background: #10271d;
-  padding: 8px 12px;
-  border-radius: 30px;
-}
-
-.hero {
-  max-width: 950px;
-  margin: 65px auto 45px;
-  padding: 0 22px;
-  text-align: center;
-}
-
-.tag {
-  color: #72b5ff;
-  background: #122744;
-  border: 1px solid #1d426d;
-  display: inline-block;
-  padding: 8px 14px;
-  border-radius: 30px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
-}
-
-.hero h1 {
-  font-size: clamp(37px, 8vw, 67px);
-  font-weight: 900;
-  letter-spacing: -3px;
-  line-height: 1.1;
-  margin-top: 22px;
-}
-
-.hero h1 span {
-  background: linear-gradient(90deg,#55aaff,#2875ff,#9cceff);
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.hero p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.8;
-  max-width: 440px;
-  margin: 17px auto 0;
-}
-
-/* Animated car section */
-
-.car-scene {
-  height: 150px;
-  max-width: 600px;
-  margin: 25px auto 35px;
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px;
-  background: linear-gradient(180deg,#101e35,#080e19);
-  border: 1px solid #1a3457;
-}
-
-.car-scene::before {
-  content: "";
-  position: absolute;
-  bottom: 27px;
+html, body {
   width: 100%;
-  height: 2px;
-  background: repeating-linear-gradient(
-    90deg,#4b8aff 0 35px,transparent 35px 65px
-  );
-  opacity: .45;
-  animation: road 1.5s linear infinite;
+  height: 100%;
+  background: radial-gradient(circle at top center, #fff5f5 0%, #eef4ff 48%, #e2ebfa 100%);
+  color: var(--text-dark);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  position: fixed;
+  inset: 0;
 }
 
-@keyframes road {
-  from { background-position: 0; }
-  to { background-position: -100px; }
-}
-
-.car {
-  position: absolute;
-  width: 150px;
-  height: 44px;
-  bottom: 30px;
-  left: calc(50% - 75px);
-  animation: float 2.5s ease-in-out infinite;
-}
-
-.car-body {
-  position: absolute;
-  width: 150px;
-  height: 29px;
-  bottom: 0;
-  background: linear-gradient(130deg,#5eb5ff,#1261d9);
-  border-radius: 35px 45px 12px 12px;
-  box-shadow: 0 0 30px #167bff66;
-}
-
-.car-roof {
-  position: absolute;
-  width: 75px;
-  height: 27px;
-  bottom: 20px;
-  left: 38px;
-  background: #286fc9;
-  border: 2px solid #83c7ff;
-  border-radius: 40px 45px 0 0;
-  transform: skew(-12deg);
-}
-
-.wheel {
-  position: absolute;
-  width: 25px;
-  height: 25px;
-  background: #080d18;
-  border: 4px solid #93caff;
-  border-radius: 50%;
-  bottom: -7px;
+#snowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
   z-index: 2;
 }
 
-.w1 { left: 23px; }
-.w2 { right: 23px; }
-
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+.bg-glow-red {
+  position: fixed;
+  width: 340px; height: 340px;
+  background: radial-gradient(circle, rgba(217, 28, 43, 0.22), transparent 70%);
+  top: -120px; right: -100px;
+  filter: blur(40px); pointer-events: none; z-index: 0;
 }
 
-/* Product ticket */
-
-.store {
-  max-width: 470px;
-  margin: 0 auto 70px;
-  padding: 0 18px;
+.bg-glow-blue {
+  position: fixed;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+  bottom: -110px; left: -100px;
+  filter: blur(40px); pointer-events: none; z-index: 0;
 }
 
-.ticket {
-  background: linear-gradient(145deg,#131f33,#0c1423);
-  border: 1px solid #29476c;
-  border-radius: 22px;
-  overflow: hidden;
-  box-shadow: 0 20px 65px #0008;
-  position: relative;
+.app {
+  position: relative; z-index: 3;
+  width: 100%; height: 100dvh;
+  display: flex; flex-direction: column;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 8px);
 }
 
-.ticket-top {
-  padding: 23px;
-  background: linear-gradient(110deg,#142b4c,#102039);
+header {
+  width: 100%; max-width: 520px; margin: 0 auto;
+  padding: 12px 18px 6px;
+  display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
 }
 
-.ticket-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.logo-wrap { display: flex; align-items: center; gap: 8px; }
+.santa-badge {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--christmas-red), var(--christmas-dark-red));
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 15px; box-shadow: 0 4px 12px rgba(217, 28, 43, 0.35);
+}
+.logo { font-size: 18px; font-weight: 900; letter-spacing: -0.7px; color: var(--text-dark); }
+.logo span { color: var(--christmas-red); }
+.xmas-pill {
+  font-size: 10px; font-weight: 800; color: var(--christmas-red);
+  background: #fff; border: 1px solid rgba(217, 28, 43, 0.28);
+  padding: 6px 11px; border-radius: 30px;
 }
 
-.ticket-heading small {
-  color: #86baff;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 2px;
+.slider-viewport { flex: 1; width: 100%; overflow: hidden; position: relative; touch-action: pan-y; }
+.slider-track {
+  display: flex; width: 400%; height: 100%;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.slider-track.dragging { transition: none; }
+.slide {
+  width: 25%; height: 100%; overflow-y: auto; overflow-x: hidden;
+  padding: 6px 16px 20px; display: flex; flex-direction: column; align-items: center;
+  scrollbar-width: none;
+}
+.slide::-webkit-scrollbar { display: none; }
+.slide-inner { width: 100%; max-width: 430px; margin: auto 0; display: flex; flex-direction: column; align-items: center; }
+
+.xmas-tag {
+  color: var(--christmas-red); background: rgba(217, 28, 43, 0.09);
+  border: 1px solid rgba(217, 28, 43, 0.25);
+  padding: 5px 12px; border-radius: 30px;
+  font-size: 9.5px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase;
 }
 
-.available {
-  color: #67e8a2;
-  font-size: 10px;
-  font-weight: 800;
+.hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(26px, 6.8vw, 38px); font-weight: 900;
+  line-height: 1.08; text-align: center; margin-top: 8px; color: #0f172a;
+}
+.hero-title span { color: var(--christmas-red); }
+
+/* Gift Pack Card */
+.pack-card {
+  width: 100%; background: #ffffff;
+  border: 2px solid rgba(217, 28, 43, 0.2);
+  border-radius: 22px; overflow: hidden;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+  margin-bottom: 12px; position: relative;
+}
+.ribbon-top {
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, var(--christmas-red) 0 14px, #fff 14px 20px, var(--christmas-red) 20px 34px);
+}
+.pack-body { padding: 14px 16px; }
+.pack-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.pack-label {
+  font-size: 8.5px; font-weight: 900; letter-spacing: 1.2px;
+  color: var(--christmas-red); background: #fff1f2;
+  padding: 4px 8px; border-radius: 20px; border: 1px solid rgba(217, 28, 43, 0.22);
+}
+.stock-badge {
+  font-size: 9px; font-weight: 800; padding: 4px 9px; border-radius: 20px;
+}
+.stock-high { background: #dcfce7; color: #166534; }
+.stock-low { background: #fef3c7; color: #92400e; }
+.stock-out { background: #fee2e2; color: #991b1b; }
+
+.pack-title { font-size: 18px; font-weight: 900; color: #0f172a; }
+.pack-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+
+.pack-features {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px;
+}
+.feat-chip {
+  font-size: 9.5px; font-weight: 800; color: #1e293b;
+  background: #f1f5f9; border: 1px solid #e2e8f0;
+  padding: 4px 8px; border-radius: 8px;
 }
 
-.ticket h2 {
-  margin-top: 23px;
-  font-size: 27px;
-  letter-spacing: -1px;
+.pack-bottom {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 10px; border-top: 1px dashed rgba(217, 28, 43, 0.22);
+}
+.pack-price { font-size: 19px; font-weight: 900; color: var(--christmas-red); }
+.pack-price small { display: block; font-size: 8px; color: var(--text-muted); letter-spacing: 0.8px; }
+
+/* Stepper (+ / -) */
+.stepper {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff1f2; border: 1px solid rgba(217, 28, 43, 0.28);
+  padding: 4px; border-radius: 12px;
+}
+.step-btn {
+  width: 30px; height: 30px; border-radius: 9px; border: none;
+  background: var(--christmas-red); color: #fff;
+  font-size: 17px; font-weight: 900; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.12s;
+}
+.step-btn:active { transform: scale(0.9); }
+.step-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+.qty-num { min-width: 22px; text-align: center; font-size: 14px; font-weight: 900; color: #0f172a; }
+
+/* Cart Checkout Bar */
+.cart-bar {
+  width: 100%; max-width: 430px;
+  background: #0f172a; color: #fff;
+  border-radius: 18px; padding: 12px 15px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 4px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+}
+.cart-info small { display: block; font-size: 8.5px; color: #94a3b8; letter-spacing: 0.8px; font-weight: 800; }
+.cart-total { font-size: 18px; font-weight: 900; color: #fde047; margin-top: 2px; }
+.checkout-btn {
+  border: none; color: #fff;
+  background: linear-gradient(125deg, #ff3344, #d91c2b 65%, #a80d1b);
+  padding: 11px 16px; border-radius: 12px;
+  font-size: 11.5px; font-weight: 900; cursor: pointer;
+  box-shadow: 0 6px 16px rgba(217, 28, 43, 0.4);
+}
+.checkout-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Slide 2 Orders */
+.section-title { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 900; color: #0f172a; }
+.section-sub { color: var(--text-muted); font-size: 11.5px; text-align: center; margin: 4px 0 12px; }
+.orders-gift-wrapper {
+  width: 100%; background: #fff; border: 2px solid rgba(217, 28, 43, 0.22);
+  border-radius: 22px; overflow: hidden; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+}
+.orders-box-header {
+  padding: 12px 15px; background: linear-gradient(120deg, #d91c2b, #9e0b18);
+  color: #fff; display: flex; justify-content: space-between; align-items: center;
+}
+.orders-box-header h3 { font-size: 14px; font-weight: 900; }
+.refresh-btn {
+  border: none; background: rgba(255,255,255,0.2); color: #fff;
+  padding: 5px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; cursor: pointer;
+}
+.orders-list { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+.order-gift-item { background: #fff7f7; border: 1px solid rgba(217, 28, 43, 0.2); border-radius: 14px; padding: 10px 12px; }
+.order-account-box {
+  background: #fff; border: 1px dashed rgba(217, 28, 43, 0.4);
+  padding: 8px 10px; border-radius: 9px; font-family: monospace;
+  font-size: 12px; font-weight: 800; word-break: break-all;
+  margin-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.copy-mini {
+  border: none; background: var(--christmas-red); color: #fff;
+  font-family: 'Inter', sans-serif; font-size: 9.5px; font-weight: 800;
+  padding: 4px 8px; border-radius: 7px; cursor: pointer; flex-shrink: 0;
+}
+.empty-gift-box { text-align: center; padding: 24px 14px; }
+.empty-gift-icon { font-size: 42px; margin-bottom: 6px; display: inline-block; animation: wiggle 2.3s infinite; }
+@keyframes wiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-6deg)} 75%{transform:rotate(6deg)} }
+.red-outline-btn {
+  border: none; background: linear-gradient(120deg, #d91c2b, #b11120);
+  color: #fff; padding: 10px 16px; border-radius: 11px; font-size: 11px; font-weight: 800; cursor: pointer;
 }
 
-.ticket-top p {
-  margin-top: 7px;
-  color: #a6bad4;
-  font-size: 12px;
+/* Slide 3 & 4 */
+.step-card {
+  width: 100%; background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(217,28,43,0.18); border-radius: 16px;
+  padding: 12px 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 9px;
+}
+.step-icon {
+  width: 36px; height: 36px; border-radius: 11px;
+  background: linear-gradient(135deg, #d91c2b, #ff4757);
+  color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+}
+.step-card h4 { font-size: 12.5px; font-weight: 900; }
+.step-card p { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; }
+.action-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+.christmas-action-btn {
+  background: #fff; border: 1.5px solid rgba(217,28,43,0.25); color: #0f172a;
+  padding: 12px 10px; border-radius: 14px; font-size: 11.5px; font-weight: 800;
+  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px;
+}
+.christmas-action-btn span { font-size: 19px; }
+.about-box {
+  width: 100%; background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(217,28,43,0.18); border-radius: 16px;
+  padding: 13px 15px; margin-bottom: 9px;
+}
+.about-box h3 { font-size: 13.5px; font-weight: 900; color: var(--christmas-red); margin-bottom: 4px; }
+.about-box p { font-size: 11px; color: #475569; line-height: 1.5; }
+
+footer { margin-top: 6px; text-align: center; color: #94a3b8; font-size: 9.5px; }
+
+/* Bottom Nav */
+.bottom-nav {
+  width: 100%; max-width: 390px; margin: 4px auto 2px; padding: 4px;
+  background: rgba(255,255,255,0.92); border: 1px solid rgba(217,28,43,0.22);
+  border-radius: 30px; display: flex; justify-content: space-between; flex-shrink: 0;
+}
+.nav-pill {
+  flex: 1; border: none; background: transparent; color: #64748b;
+  font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 8px 4px;
+  border-radius: 24px; cursor: pointer; transition: all 0.22s ease;
+}
+.nav-pill.active {
+  background: linear-gradient(120deg, #d91c2b, #a80d1b);
+  color: #fff; box-shadow: 0 4px 12px rgba(217,28,43,0.35);
 }
 
-.ticket-details {
-  padding: 23px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+.toast {
+  position: fixed; left: 50%; bottom: 70px;
+  transform: translateX(-50%) translateY(18px);
+  background: #0f172a; color: #fff; padding: 9px 14px;
+  border-radius: 13px; font-size: 11.5px; font-weight: 700;
+  opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 99;
 }
-
-.detail {
-  background: #101e32;
-  border: 1px solid #223c5c;
-  padding: 17px 14px;
-  border-radius: 13px;
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.swipe-hint {
+  margin-top: 10px; font-size: 10px; font-weight: 800; color: var(--christmas-red);
+  background: rgba(255,255,255,0.85); border: 1px solid rgba(217,28,43,0.22);
+  padding: 6px 12px; border-radius: 30px; animation: hintSlide 2s infinite;
 }
-
-.detail small {
-  color: #8298b7;
-  font-size: 9px;
-  letter-spacing: 1.4px;
-  font-weight: 700;
-}
-
-.detail h3 {
-  font-size: 23px;
-  margin-top: 9px;
-}
-
-.king {
-  color: #ffd779;
-}
-
-.coins {
-  color: #66b7ff;
-}
-
-.ticket-divider {
-  border-top: 1px dashed #38506d;
-  margin: 0 23px;
-  position: relative;
-}
-
-.ticket-divider::before,
-.ticket-divider::after {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  background: var(--bg);
-  border-radius: 50%;
-  top: -9px;
-}
-
-.ticket-divider::before { left: -32px; }
-.ticket-divider::after { right: -32px; }
-
-.price-area {
-  padding: 23px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.price-area small {
-  color: #8499b4;
-  font-size: 10px;
-  letter-spacing: 1px;
-}
-
-.price {
-  font-size: 25px;
-  font-weight: 900;
-  margin-top: 6px;
-}
-
-.buy-btn {
-  border: none;
-  color: white;
-  background: linear-gradient(110deg,#1685ff,#1559e9);
-  padding: 14px 19px;
-  border-radius: 11px;
-  font-size: 11px;
-  font-weight: 800;
-  cursor: pointer;
-  box-shadow: 0 6px 22px #167aff44;
-  transition: .2s;
-}
-
-.buy-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 28px #167aff88;
-}
-
-.note {
-  color: #71849f;
-  font-size: 10px;
-  text-align: center;
-  padding: 0 20px 22px;
-}
-
-.features {
-  display: flex;
-  justify-content: center;
-  gap: 24px;
-  flex-wrap: wrap;
-  margin-top: 25px;
-}
-
-.features span {
-  color: #8fa5c1;
-  font-size: 10px;
-}
-
-footer {
-  text-align: center;
-  color: #62738c;
-  padding: 25px;
-  font-size: 10px;
-  border-top: 1px solid #172235;
-}
-
-@media(max-width:480px) {
-  .hero { margin-top: 45px; }
-  .hero h1 { letter-spacing: -2px; }
-  .price-area { gap: 10px; }
-  .buy-btn { padding: 13px 14px; }
-}
+@keyframes hintSlide { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-5px)} }
 </style>
 </head>
-
 <body>
 
-<header>
-  <div class="logo">CARS<span>STATION</span></div>
-  <div class="status">● STORE PREVIEW</div>
-</header>
+<div class="bg-glow-red"></div>
+<div class="bg-glow-blue"></div>
+<canvas id="snowCanvas"></canvas>
 
-<section class="hero">
-  <div class="tag">THE CPM2 COLLECTION</div>
+<div class="app">
+  <header>
+    <div class="logo-wrap">
+      <div class="santa-badge">🎅</div>
+      <div class="logo">CARS<span>STATION</span></div>
+    </div>
+    <div class="xmas-pill">❄️ XMAS CART</div>
+  </header>
 
-  <h1>YOUR NEXT<br><span>DRIVING ERA.</span></h1>
+  <div class="slider-viewport" id="sliderViewport">
+    <div class="slider-track" id="sliderTrack">
 
-  <p>
-    Discover premium Car Parking Multiplayer 2
-    accounts. A clean, simple marketplace for players.
-  </p>
+      <!-- SLIDE 1: STORE -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="xmas-tag">🎄 CHRISTMAS PACKS</div>
+          <h1 class="hero-title">PICK YOUR<br><span>GIFT PACKS.</span></h1>
 
-  <div class="car-scene">
-    <div class="car">
-      <div class="car-roof"></div>
-      <div class="car-body"></div>
-      <div class="wheel w1"></div>
-      <div class="wheel w2"></div>
+          <!-- PACK 1: 10 STARS -->
+          <div class="pack-card" style="margin-top:12px;">
+            <div class="ribbon-top"></div>
+            <div class="pack-body">
+              <div class="pack-top">
+                <span class="pack-label">🎁 PACK 01 • STARTER KING</span>
+                <span class="stock-badge stock-high" id="stockBadge1">Checking...</span>
+              </div>
+              <div class="pack-title">10K Coins + KING Rank</div>
+              <div class="pack-sub">Car Parking Multiplayer 2 Account</div>
+              <div class="pack-features">
+                <span class="feat-chip">🪙 10,000 Coins</span>
+                <span class="feat-chip">♛ KING Rank</span>
+                <span class="feat-chip">⚡ Auto Delivery</span>
+              </div>
+              <div class="pack-bottom">
+                <div class="pack-price"><small>PRICE PER ACCOUNT</small>⭐ 10 Stars</div>
+                <div class="stepper">
+                  <button class="step-btn" id="minus1" onclick="changeQty(1, -1)">−</button>
+                  <span class="qty-num" id="qty1">0</span>
+                  <button class="step-btn" id="plus1" onclick="changeQty(1, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PACK 2: 50 STARS -->
+          <div class="pack-card">
+            <div class="ribbon-top"></div>
+            <div class="pack-body">
+              <div class="pack-top">
+                <span class="pack-label">🏎️ PACK 02 • SUPERCAR GARAGE</span>
+                <span class="stock-badge stock-high" id="stockBadge2">Checking...</span>
+              </div>
+              <div class="pack-title">ZL1 + Mustang GTD + Focus</div>
+              <div class="pack-sub">All 3 Supercars in One Account</div>
+              <div class="pack-features">
+                <span class="feat-chip">🏁 Camaro ZL1</span>
+                <span class="feat-chip">🐎 Mustang GTD</span>
+                <span class="feat-chip">🚗 Ford Focus</span>
+              </div>
+              <div class="pack-bottom">
+                <div class="pack-price"><small>PRICE PER ACCOUNT</small>⭐ 50 Stars</div>
+                <div class="stepper">
+                  <button class="step-btn" id="minus2" onclick="changeQty(2, -1)">−</button>
+                  <span class="qty-num" id="qty2">0</span>
+                  <button class="step-btn" id="plus2" onclick="changeQty(2, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CART BAR -->
+          <div class="cart-bar">
+            <div class="cart-info">
+              <small>TOTAL CART</small>
+              <div class="cart-total" id="cartTotal">⭐ 0 Stars</div>
+            </div>
+            <button id="buyBtn" class="checkout-btn" onclick="checkoutCart()">OPEN GIFTS →</button>
+          </div>
+
+          <div class="swipe-hint">← Swipe left for My Orders</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: MY ORDERS -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="xmas-tag">📦 UNBOXED ORDERS</div>
+          <h2 class="section-title">My Orders</h2>
+          <p class="section-sub">Your delivered CPM2 accounts appear inside festive gift boxes.</p>
+          <div class="orders-gift-wrapper">
+            <div class="ribbon-top"></div>
+            <div class="orders-box-header">
+              <h3>🎁 My Gift Box Orders</h3>
+              <button class="refresh-btn" onclick="loadOrders()">↻ Sync</button>
+            </div>
+            <div class="orders-list" id="ordersList"></div>
+          </div>
+          <div class="swipe-hint" style="margin-top:12px;">← Swipe left for How It Works</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: HOW IT WORKS -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="xmas-tag">⚡ INSTANT AUTOMATION</div>
+          <h2 class="section-title">How It Works</h2>
+          <p class="section-sub">Select packs, pay with Stars, receive accounts automatically.</p>
+
+          <div class="step-card">
+            <div class="step-icon">➕</div>
+            <div><h4>1. Pick Quantities</h4><p>Choose any amount of 10⭐ or 50⭐ packs using + and −.</p></div>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">⭐</div>
+            <div><h4>2. Pay Total Stars</h4><p>Telegram verifies the exact Star total before delivery.</p></div>
+          </div>
+          <div class="step-card">
+            <div class="step-icon">🎁</div>
+            <div><h4>3. Auto Unbox</h4><p>Bot checks stock, assigns accounts, and sends them to chat.</p></div>
+          </div>
+
+          <div class="swipe-hint" style="margin-top:10px;">← Swipe left for About & Support</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: ABOUT & SUPPORT -->
+      <section class="slide">
+        <div class="slide-inner">
+          <div class="xmas-tag">🛠️ HELP</div>
+          <h2 class="section-title">About & Support</h2>
+          <p class="section-sub">Need help with an order or custom pack? Reach out anytime.</p>
+          <div class="action-grid">
+            <button class="christmas-action-btn" onclick="openBotCommand('my_orders')"><span>📦</span>My Orders</button>
+            <button class="christmas-action-btn" onclick="openBotCommand('support')"><span>🛠️</span>Support</button>
+          </div>
+          <div class="about-box">
+            <h3>🎄 CarsStation CPM2</h3>
+            <p>Premium CPM2 accounts with instant Stars checkout. Pack 1 includes 10,000 coins + KING rank. Pack 2 includes Camaro ZL1, Mustang GTD, and Ford Focus in one account.</p>
+          </div>
+          <div class="about-box">
+            <h3>🛡️ Stock Protection</h3>
+            <p>Every payment checks live stock before completing. If stock runs out, payment is rejected before Stars are taken.</p>
+          </div>
+          <footer>© 2026 CarsStation CPM2 • Merry Christmas!</footer>
+        </div>
+      </section>
+
     </div>
   </div>
-</section>
 
-<section class="store">
+  <nav class="bottom-nav">
+    <button class="nav-pill active" onclick="goToSlide(0)">🎁 Store</button>
+    <button class="nav-pill" onclick="goToSlide(1)">📦 Orders</button>
+    <button class="nav-pill" onclick="goToSlide(2)">⚡ Steps</button>
+    <button class="nav-pill" onclick="goToSlide(3)">❄️ Help</button>
+  </nav>
+</div>
 
-  <div class="ticket">
-
-    <div class="ticket-top">
-      <div class="ticket-heading">
-        <small>PREMIUM ACCOUNT PASS</small>
-        <span class="available">● LISTED</span>
-      </div>
-
-      <h2>KING EDITION</h2>
-      <p>Car Parking Multiplayer 2</p>
-    </div>
-
-    <div class="ticket-details">
-
-      <div class="detail">
-        <small>IN-GAME BALANCE</small>
-        <h3 class="coins">10,000</h3>
-        <small>COINS</small>
-      </div>
-
-      <div class="detail">
-        <small>ACCOUNT RANK</small>
-        <h3 class="king">♛ KING</h3>
-        <small>RANKED ACCOUNT</small>
-      </div>
-
-    </div>
-
-    <div class="ticket-divider"></div>
-
-    <div class="price-area">
-      <div>
-        <small>EXCLUSIVE PRICE</small>
-        <div class="price">⭐ 10 Stars</div>
-      </div>
-
-      <button class="buy-btn" onclick="buyAccount()">
-        GET ACCOUNT →
-      </button>
-    </div>
-
-    <div class="note">
-      Digital product • Telegram Stars payment planned
-    </div>
-
-  </div>
-
-  <div class="features">
-    <span>✦ Premium Collection</span>
-    <span>✦ Order Tracking</span>
-    <span>✦ Customer Support</span>
-  </div>
-
-</section>
-
-<footer>
-  © 2026 CarsStation CPM2. All rights reserved.
-  <br><br>
-  Independent marketplace concept. Not affiliated with the game developers.
-</footer>
+<div class="toast" id="toast"></div>
 
 <script>
-function buyAccount() {
-  alert("Welcome to CarsStation CPM2! Checkout will be available soon.");
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  try {
+    tg.setHeaderColor('#f4f8ff');
+    tg.setBackgroundColor('#f4f8ff');
+  } catch (e) {}
 }
-</script>
 
+const BOT_USERNAME = "carstationcpm2bot";
+
+// OPTIONAL: Put your TeleBotHost stock/invoice webapp URL here if you create one.
+// If left empty, stock check falls back to showing "Available" for both packs.
+const STOCK_API_URL = "";
+
+// Pack state
+const packs = {
+  1: { price: 10, qty: 0, stock: 10 }, // 10 = "Available", <10 = exact count, 0 = Out
+  2: { price: 50, qty: 0, stock: 10 }
+};
+
+function haptic(type = "light") {
+  try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {}
+}
+
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.innerText = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+
+// ================= LIVE STOCK LOADER =================
+async function refreshStock() {
+  if (STOCK_API_URL && !STOCK_API_URL.includes("PASTE_")) {
+    try {
+      const res = await fetch(STOCK_API_URL);
+      const data = await res.json();
+      if (typeof data.pack1 === "number") packs[1].stock = data.pack1;
+      if (typeof data.pack2 === "number") packs[2].stock = data.pack2;
+    } catch (e) {
+      console.warn("Stock API failed, using cached/default stock");
+    }
+  }
+  updateStockUI();
+}
+
+function updateStockUI() {
+  [1, 2].forEach(id => {
+    const s = packs[id].stock;
+    const badge = document.getElementById("stockBadge" + id);
+    if (!badge) return;
+
+    badge.classList.remove("stock-high", "stock-low", "stock-out");
+
+    if (s <= 0) {
+      badge.classList.add("stock-out");
+      badge.innerText = "Out of Stock";
+    } else if (s < 10) {
+      badge.classList.add("stock-low");
+      badge.innerText = "Only " + s + " left";
+    } else {
+      badge.classList.add("stock-high");
+      badge.innerText = "Available";
+    }
+
+    // Clamp quantity if stock drops
+    if (packs[id].qty > s) packs[id].qty = s;
+    document.getElementById("qty" + id).innerText = packs[id].qty;
+
+    // Plus button disabled if out of stock or reached stock limit
+    const plusBtn = document.getElementById("plus" + id);
+    const minusBtn = document.getElementById("minus" + id);
+    if (plusBtn) plusBtn.disabled = (s <= 0 || packs[id].qty >= s);
+    if (minusBtn) minusBtn.disabled = (packs[id].qty <= 0);
+  });
+}
+
+// ================= QUANTITY STEPPER =================
+function changeQty(packId, delta) {
+  const p = packs[packId];
+  if (delta > 0) {
+    if (p.stock <= 0) return showToast("⚠️ Pack " + packId + " is out of stock");
+    if (p.qty >= p.stock) return showToast("⚠️ Only " + p.stock + " left in stock");
+    p.qty += 1;
+  } else {
+    if (p.qty <= 0) return;
+    p.qty -= 1;
+  }
+  haptic("light");
+  updateStockUI();
+  updateCartTotal();
+}
+
+function getCartSummary() {
+  const qty1 = packs[1].qty;
+  const qty2 = packs[2].qty;
+  const totalStars = qty1 * 10 + qty2 * 50;
+  const totalItems = qty1 + qty2;
+  return { qty1, qty2, totalStars, totalItems };
+}
+
+function updateCartTotal() {
+  const { totalStars, totalItems } = getCartSummary();
+  document.getElementById("cartTotal").innerText = "⭐ " + totalStars + " Stars";
+  const btn = document.getElementById("buyBtn");
+  btn.disabled = totalItems === 0;
+  btn.innerText = totalItems === 0 ? "SELECT PACKS" : "OPEN " + totalItems + " GIFT" + (totalItems > 1 ? "S" : "") + " →";
+}
+
+// ================= CHECKOUT =================
+function checkoutCart() {
+  const { qty1, qty2, totalStars, totalItems } = getCartSummary();
+  if (totalItems === 0) return;
+
+  // Validate against local stock one more time
+  if (qty1 > packs[1].stock || qty2 > packs[2].stock) {
+    return showToast("⚠️ Some selected packs are out of stock");
+  }
+
+  haptic("medium");
+
+  // Payload: p1=2,p2=1
+  const payload = "order_p1-" + qty1 + "_p2-" + qty2;
+
+  if (tg) {
+    // Pass quantity + total via start_param so /start buy in bot creates exact invoice
+    tg.openTelegramLink(
+      `https://t.me/${BOT_USERNAME}?start=buy_${qty1}_${qty2}`
+    );
+  } else {
+    window.location.href =
+      `https://t.me/${BOT_USERNAME}?start=buy_${qty1}_${qty2}`;
+  }
+}
+
+// ================= SWIPE SLIDER =================
+const track = document.getElementById("sliderTrack");
+const viewport = document.getElementById("sliderViewport");
+const navPills = document.querySelectorAll(".nav-pill");
+let currentSlide = 0;
+let startX = 0, currentX = 0, isDragging = false;
+
+function goToSlide(index) {
+  currentSlide = Math.max(0, Math.min(3, index));
+  track.style.transform = `translateX(-${currentSlide * 25}%)`;
+  navPills.forEach((p, i) => p.classList.toggle("active", i === currentSlide));
+  haptic("light");
+  if (currentSlide === 1) loadOrders();
+  if (currentSlide === 0) refreshStock();
+}
+
+viewport.addEventListener("touchstart", e => {
+  startX = e.touches[0].clientX;
+  currentX = startX;
+  isDragging = true;
+  track.classList.add("dragging");
+}, { passive: true });
+
+viewport.addEventListener("touchmove", e => {
+  if (!isDragging) return;
+  currentX = e.touches[0].clientX;
+  const diff = currentX - startX;
+  const offset = -(currentSlide * 25) + (diff / viewport.clientWidth) * 100;
+  track.style.transform = `translateX(${offset}%)`;
+}, { passive: true });
+
+viewport.addEventListener("touchend", () => {
+  if (!isDragging) return;
+  isDragging = false;
+  track.classList.remove("dragging");
+  const diff = currentX - startX;
+  const threshold = 50;
+  if (diff < -threshold && currentSlide < 3) goToSlide(currentSlide + 1);
+  else if (diff > threshold && currentSlide > 0) goToSlide(currentSlide - 1);
+  else goToSlide(currentSlide);
+});
+
+viewport.addEventListener("mousedown", e => {
+  startX = e.clientX; currentX = startX;
+  isDragging = true; track.classList.add("dragging");
+});
+window.addEventListener("mousemove", e => {
+  if (!isDragging) return;
+  currentX = e.clientX;
+  const diff = currentX - startX;
+  const offset = -(currentSlide * 25) + (diff / viewport.clientWidth) * 100;
+  track.style.transform = `translateX(${offset}%)`;
+});
+window.addEventListener("mouseup", () => {
+  if (!isDragging) return;
+  isDragging = false; track.classList.remove("dragging");
+  const diff = currentX - startX;
+  if (diff < -55 && currentSlide < 3) goToSlide(currentSlide + 1);
+  else if (diff > 55 && currentSlide > 0) goToSlide(currentSlide - 1);
+  else goToSlide(currentSlide);
+});
+
+// ================= ORDERS =================
+function loadOrders() {
+  const listEl = document.getElementById("ordersList");
+  let orders = [];
+  try {
+    orders = JSON.parse(localStorage.getItem("cpm2_orders") || "[]");
+  } catch (e) {}
+
+  const startParam = tg?.initDataUnsafe?.start_param;
+  if (startParam && startParam.startsWith("delivered_")) {
+    const acc = startParam.replace("delivered_", "");
+    if (acc && !orders.some(o => o.account === acc)) {
+      orders.unshift({
+        account: acc,
+        date: new Date().toLocaleString(),
+        status: "DELIVERED"
+      });
+      localStorage.setItem("cpm2_orders", JSON.stringify(orders));
+    }
+  }
+
+  if (orders.length === 0) {
+    listEl.innerHTML = `
+      <div class="empty-gift-box">
+        <div class="empty-gift-icon">🎁</div>
+        <h4>No Gift Boxes Opened Yet</h4>
+        <p>Pick a pack from the Store slide to unbox your first CPM2 account.</p>
+        <button class="red-outline-btn" onclick="goToSlide(0)">🎄 Go to Store</button>
+      </div>
+    `;
+    return;
+  }
+
+  listEl.innerHTML = orders.map(o => `
+    <div class="order-gift-item">
+      <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;">
+        <span style="color:#166534;">🎁 ${o.status || "DELIVERED"}</span>
+        <span style="color:#64748b;">${o.date || ""}</span>
+      </div>
+      <div class="order-account-box">
+        <span>${o.account || "Pending"}</span>
+        <button class="copy-mini" onclick="copyAccount('${o.account || ""}')">COPY</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function copyAccount(text) {
+  if (!text) return;
+  navigator.clipboard?.writeText(text);
+  haptic("medium");
+  showToast("📋 Copied to clipboard!");
+}
+
+function openBotCommand(cmd) {
+  haptic("light");
+  const url = `https://t.me/${BOT_USERNAME}?start=${cmd}`;
+  if (tg) tg.openTelegramLink(url);
+  else window.location.href = url;
+}
+
+// ================= SNOW =================
+const canvas = document.getElementById("snowCanvas");
+const ctx = canvas.getContext("2d");
+let flakes = [];
+function resizeSnow() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+function createFlakes() {
+  flakes = [];
+  const count = Math.floor(window.innerWidth / 14);
+  for (let i = 0; i < count; i++) {
+    flakes.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 2.5 + 1,
+      speedY: Math.random() * 1.1 + 0.5,
+      speedX: Math.random() * 0.8 - 0.4,
+      opacity: Math.random() * 0.65 + 0.25
+    });
+  }
+}
+function drawSnow() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const f of flakes) {
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
+    ctx.fill();
+    f.y += f.speedY; f.x += f.speedX;
+    if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
+    if (f.x > canvas.width + 5) f.x = -5;
+    if (f.x < -5) f.x = canvas.width + 5;
+  }
+  requestAnimationFrame(drawSnow);
+}
+resizeSnow(); createFlakes(); drawSnow();
+window.addEventListener("resize", () => { resizeSnow(); createFlakes(); });
+
+// Init
+updateStockUI();
+updateCartTotal();
+loadOrders();
+</script>
 </body>
 </html>
-
