@@ -9,301 +9,328 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap');
 
 :root {
-  --christmas-red: #d91c2b;
-  --christmas-dark-red: #9e0b18;
-  --snow-white: #ffffff;
-  --pine-green: #15803d;
+  --red: #d91c2b;
+  --dark-red: #9e0b18;
+  --green: #15803d;
   --gold: #d97706;
-  --text-dark: #1e293b;
-  --text-muted: #64748b;
+  --dark: #0f172a;
+  --muted: #64748b;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-  user-select: none;
-}
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; user-select:none; }
 
 html, body {
-  width: 100%;
-  height: 100%;
+  width:100%; height:100%;
   background: radial-gradient(circle at top center, #fff5f5 0%, #eef4ff 48%, #e2ebfa 100%);
-  color: var(--text-dark);
-  font-family: 'Inter', sans-serif;
-  overflow: hidden;
-  position: fixed;
-  inset: 0;
+  color:var(--dark); font-family:'Inter',sans-serif;
+  overflow:hidden; position:fixed; inset:0;
+  font-size: 16px;
 }
 
-#snowCanvas {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 2;
-}
+body[dir="rtl"] { direction: rtl; }
 
-.bg-glow-red {
-  position: fixed;
-  width: 340px; height: 340px;
-  background: radial-gradient(circle, rgba(217, 28, 43, 0.22), transparent 70%);
-  top: -120px; right: -100px;
-  filter: blur(40px); pointer-events: none; z-index: 0;
-}
-
-.bg-glow-blue {
-  position: fixed;
-  width: 320px; height: 320px;
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
-  bottom: -110px; left: -100px;
-  filter: blur(40px); pointer-events: none; z-index: 0;
-}
+#snowCanvas { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; }
 
 .app {
-  position: relative; z-index: 3;
-  width: 100%; height: 100dvh;
-  display: flex; flex-direction: column;
+  position:relative; z-index:3;
+  width:100%; height:100dvh;
+  display:flex; flex-direction:column;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 8px);
 }
 
 header {
-  width: 100%; max-width: 520px; margin: 0 auto;
-  padding: 12px 18px 6px;
-  display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
+  width:100%; max-width:520px; margin:0 auto;
+  padding:11px 16px 5px;
+  display:flex; justify-content:space-between; align-items:center; flex-shrink:0;
 }
 
-.logo-wrap { display: flex; align-items: center; gap: 8px; }
+.logo-wrap { display:flex; align-items:center; gap:8px; }
 .santa-badge {
-  width: 30px; height: 30px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--christmas-red), var(--christmas-dark-red));
-  color: #fff; display: flex; align-items: center; justify-content: center;
-  font-size: 15px; box-shadow: 0 4px 12px rgba(217, 28, 43, 0.35);
+  width:31px; height:31px; border-radius:50%;
+  background:linear-gradient(135deg,var(--red),var(--dark-red));
+  color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px;
 }
-.logo { font-size: 18px; font-weight: 900; letter-spacing: -0.7px; color: var(--text-dark); }
-.logo span { color: var(--christmas-red); }
-.xmas-pill {
-  font-size: 10px; font-weight: 800; color: var(--christmas-red);
-  background: #fff; border: 1px solid rgba(217, 28, 43, 0.28);
-  padding: 6px 11px; border-radius: 30px;
+.logo { font-size:19px; font-weight:900; letter-spacing:-0.7px; }
+.logo span { color:var(--red); }
+
+.header-right { display:flex; align-items:center; gap:7px; }
+
+.lang-select {
+  border:1px solid rgba(217,28,43,0.28); background:#fff; color:var(--dark);
+  font-family:inherit; font-size:11.5px; font-weight:800;
+  padding:6px 9px; border-radius:20px; outline:none;
 }
 
-.slider-viewport { flex: 1; width: 100%; overflow: hidden; position: relative; touch-action: pan-y; }
+.flake-chip {
+  font-size:11.5px; font-weight:900; color:#0369a1;
+  background:#e0f2fe; border:1px solid #7dd3fc;
+  padding:6px 10px; border-radius:20px;
+}
+
+.ticker-wrap {
+  width:100%; max-width:480px; margin:5px auto 3px;
+  height:28px; overflow:hidden;
+  background:rgba(255,255,255,0.9);
+  border:1px solid rgba(217,28,43,0.22);
+  border-radius:20px; display:flex; align-items:center;
+  padding:0 11px; flex-shrink:0;
+  font-size:11.5px; font-weight:800; color:var(--red);
+}
+.ticker-move { display:inline-block; white-space:nowrap; animation:ticker 18s linear infinite; }
+@keyframes ticker { 0%{transform:translateX(100%)} 100%{transform:translateX(-100%)} }
+
+.slider-viewport { flex:1; width:100%; overflow:hidden; position:relative; touch-action:pan-y; }
 .slider-track {
-  display: flex; width: 400%; height: 100%;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
+  display:flex; width:500%; height:100%;
+  transition:transform 0.4s cubic-bezier(0.22,1,0.36,1); will-change:transform;
 }
-.slider-track.dragging { transition: none; }
+.slider-track.dragging { transition:none; }
 .slide {
-  width: 25%; height: 100%; overflow-y: auto; overflow-x: hidden;
-  padding: 6px 16px 20px; display: flex; flex-direction: column; align-items: center;
-  scrollbar-width: none;
+  width:20%; height:100%; overflow-y:auto; overflow-x:hidden;
+  padding:8px 15px 22px; display:flex; flex-direction:column; align-items:center;
+  scrollbar-width:none;
 }
-.slide::-webkit-scrollbar { display: none; }
-.slide-inner { width: 100%; max-width: 430px; margin: auto 0; display: flex; flex-direction: column; align-items: center; }
+.slide::-webkit-scrollbar { display:none; }
 
-.xmas-tag {
-  color: var(--christmas-red); background: rgba(217, 28, 43, 0.09);
-  border: 1px solid rgba(217, 28, 43, 0.25);
-  padding: 5px 12px; border-radius: 30px;
-  font-size: 9.5px; font-weight: 800; letter-spacing: 1.6px; text-transform: uppercase;
+.slide-inner {
+  width:100%; max-width:430px;
+  margin: 0 auto;
+  padding-top: 6px;
+  display:flex; flex-direction:column; align-items:center;
+}
+
+.tag {
+  color:var(--red); background:rgba(217,28,43,0.09);
+  border:1px solid rgba(217,28,43,0.25);
+  padding:5px 12px; border-radius:30px;
+  font-size:10.5px; font-weight:800; letter-spacing:1.4px; text-transform:uppercase;
 }
 
 .hero-title {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(26px, 6.8vw, 38px); font-weight: 900;
-  line-height: 1.08; text-align: center; margin-top: 8px; color: #0f172a;
+  font-family:'Playfair Display',serif; font-size:clamp(27px,7vw,39px);
+  font-weight:900; text-align:center; margin:8px 0 12px;
 }
-.hero-title span { color: var(--christmas-red); }
+.hero-title span { color:var(--red); }
 
-/* Gift Pack Card */
 .pack-card {
-  width: 100%; background: #ffffff;
-  border: 2px solid rgba(217, 28, 43, 0.2);
-  border-radius: 22px; overflow: hidden;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
-  margin-bottom: 12px; position: relative;
+  width:100%; background:#fff;
+  border:2px solid rgba(217,28,43,0.2);
+  border-radius:20px; overflow:hidden;
+  box-shadow:0 12px 30px rgba(15,23,42,0.09);
+  margin-bottom:12px;
 }
 .ribbon-top {
-  height: 8px;
-  background: repeating-linear-gradient(-45deg, var(--christmas-red) 0 14px, #fff 14px 20px, var(--christmas-red) 20px 34px);
+  height:8px;
+  background:repeating-linear-gradient(-45deg,var(--red) 0 14px,#fff 14px 20px,var(--red) 20px 34px);
 }
-.pack-body { padding: 14px 16px; }
-.pack-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.pack-body { padding:14px 16px; }
+.pack-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; }
 .pack-label {
-  font-size: 8.5px; font-weight: 900; letter-spacing: 1.2px;
-  color: var(--christmas-red); background: #fff1f2;
-  padding: 4px 8px; border-radius: 20px; border: 1px solid rgba(217, 28, 43, 0.22);
+  font-size:9.5px; font-weight:900; letter-spacing:1px;
+  color:var(--red); background:#fff1f2; padding:4px 8px; border-radius:20px;
+  border:1px solid rgba(217,28,43,0.2);
 }
-.stock-badge {
-  font-size: 9px; font-weight: 800; padding: 4px 9px; border-radius: 20px;
-}
-.stock-high { background: #dcfce7; color: #166534; }
-.stock-low { background: #fef3c7; color: #92400e; }
-.stock-out { background: #fee2e2; color: #991b1b; }
+.stock-badge { font-size:10px; font-weight:800; padding:4px 9px; border-radius:20px; }
+.stock-high { background:#dcfce7; color:#166534; }
+.stock-low { background:#fef3c7; color:#92400e; }
+.stock-out { background:#fee2e2; color:#991b1b; }
 
-.pack-title { font-size: 18px; font-weight: 900; color: #0f172a; }
-.pack-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; font-weight: 600; }
+.pack-title { font-size:19px; font-weight:900; }
+.pack-sub { font-size:12px; color:var(--muted); font-weight:600; margin-top:3px; }
 
-.pack-features {
-  display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px;
-}
+.pack-features { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
 .feat-chip {
-  font-size: 9.5px; font-weight: 800; color: #1e293b;
-  background: #f1f5f9; border: 1px solid #e2e8f0;
-  padding: 4px 8px; border-radius: 8px;
+  font-size:10.5px; font-weight:800; color:#1e293b;
+  background:#f1f5f9; border:1px solid #e2e8f0;
+  padding:4px 8px; border-radius:8px;
 }
 
 .pack-bottom {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 10px; border-top: 1px dashed rgba(217, 28, 43, 0.22);
+  display:flex; justify-content:space-between; align-items:center;
+  padding-top:10px; border-top:1px dashed rgba(217,28,43,0.22);
 }
-.pack-price { font-size: 19px; font-weight: 900; color: var(--christmas-red); }
-.pack-price small { display: block; font-size: 8px; color: var(--text-muted); letter-spacing: 0.8px; }
+.price-line { display:flex; align-items:baseline; gap:6px; flex-wrap:wrap; }
+.mrp { text-decoration:line-through; color:#94a3b8; font-size:13.5px; font-weight:700; }
+.pack-price { font-size:20px; font-weight:900; color:var(--red); }
+.disc-pill {
+  font-size:10px; font-weight:900; color:#166534;
+  background:#dcfce7; padding:2px 7px; border-radius:20px;
+}
+.flake-price-note { font-size:11px; font-weight:800; color:#0369a1; margin-top:3px; }
 
-/* Stepper (+ / -) */
 .stepper {
-  display: flex; align-items: center; gap: 8px;
-  background: #fff1f2; border: 1px solid rgba(217, 28, 43, 0.28);
-  padding: 4px; border-radius: 12px;
+  display:flex; align-items:center; gap:8px;
+  background:#fff1f2; border:1px solid rgba(217,28,43,0.28);
+  padding:4px; border-radius:11px;
 }
 .step-btn {
-  width: 30px; height: 30px; border-radius: 9px; border: none;
-  background: var(--christmas-red); color: #fff;
-  font-size: 17px; font-weight: 900; cursor: pointer;
-  display: flex; align-items: center; justify-content: center;
-  transition: transform 0.12s;
+  width:32px; height:32px; border-radius:9px; border:none;
+  background:var(--red); color:#fff; font-size:18px; font-weight:900; cursor:pointer;
 }
-.step-btn:active { transform: scale(0.9); }
-.step-btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
-.qty-num { min-width: 22px; text-align: center; font-size: 14px; font-weight: 900; color: #0f172a; }
+.step-btn:disabled { background:#cbd5e1; color:#64748b; }
+.qty-num { min-width:22px; text-align:center; font-size:15.5px; font-weight:900; }
 
-/* Cart Checkout Bar */
+.payment-mode-card {
+  width:100%; max-width:430px;
+  background:#fff;
+  border:1.5px solid rgba(217,28,43,0.28);
+  border-radius:16px;
+  padding:10px 12px;
+  margin-top:4px;
+  box-shadow:0 6px 16px rgba(15,23,42,0.06);
+}
+.payment-mode-title {
+  font-size:11px; font-weight:900; letter-spacing:1px;
+  color:var(--red); text-align:center; margin-bottom:8px;
+  text-transform:uppercase;
+}
+.currency-toggle {
+  display:grid; grid-template-columns:1fr 1fr; gap:8px;
+}
+.curr-btn {
+  border:1.5px solid #cbd5e1;
+  background:#f8fafc;
+  color:#334155;
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:900;
+  padding:10px 8px;
+  border-radius:12px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  transition:all 0.18s ease;
+}
+.curr-btn span {
+  font-size:9.5px;
+  font-weight:700;
+  opacity:0.8;
+}
+.curr-btn.active {
+  background:linear-gradient(125deg,#ff3344,#d91c2b);
+  color:#fff;
+  border-color:#d91c2b;
+  box-shadow:0 5px 14px rgba(217,28,43,0.32);
+}
+.curr-btn.active span { opacity:0.95; }
+
 .cart-bar {
-  width: 100%; max-width: 430px;
-  background: #0f172a; color: #fff;
-  border-radius: 18px; padding: 12px 15px;
-  display: flex; justify-content: space-between; align-items: center;
-  margin-top: 4px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+  width:100%; max-width:430px;
+  background:var(--dark); color:#fff;
+  border-radius:16px; padding:12px 14px;
+  display:flex; justify-content:space-between; align-items:center;
+  margin-top:9px; box-shadow:0 10px 22px rgba(15,23,42,0.25);
 }
-.cart-info small { display: block; font-size: 8.5px; color: #94a3b8; letter-spacing: 0.8px; font-weight: 800; }
-.cart-total { font-size: 18px; font-weight: 900; color: #fde047; margin-top: 2px; }
-.checkout-btn {
-  border: none; color: #fff;
-  background: linear-gradient(125deg, #ff3344, #d91c2b 65%, #a80d1b);
-  padding: 11px 16px; border-radius: 12px;
-  font-size: 11.5px; font-weight: 900; cursor: pointer;
-  box-shadow: 0 6px 16px rgba(217, 28, 43, 0.4);
-}
-.checkout-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.cart-left small { font-size:9.5px; color:#94a3b8; letter-spacing:0.9px; font-weight:800; }
+.cart-total { font-size:19px; font-weight:900; color:#fde047; margin-top:2px; }
 
-/* Slide 2 Orders */
-.section-title { font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 900; color: #0f172a; }
-.section-sub { color: var(--text-muted); font-size: 11.5px; text-align: center; margin: 4px 0 12px; }
+.checkout-btn {
+  border:none; color:#fff;
+  background:linear-gradient(125deg,#ff3344,#d91c2b 65%,#a80d1b);
+  padding:12px 16px; border-radius:12px;
+  font-size:12.5px; font-weight:900; cursor:pointer;
+}
+.checkout-btn:disabled { opacity:0.45; }
+
+.section-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; margin-top:4px; }
+.section-sub { color:var(--muted); font-size:12px; text-align:center; margin:4px 0 12px; }
+
 .orders-gift-wrapper {
-  width: 100%; background: #fff; border: 2px solid rgba(217, 28, 43, 0.22);
-  border-radius: 22px; overflow: hidden; box-shadow: 0 14px 36px rgba(15, 23, 42, 0.1);
+  width:100%; background:#fff; border:2px solid rgba(217,28,43,0.22);
+  border-radius:20px; overflow:hidden; box-shadow:0 12px 30px rgba(15,23,42,0.09);
+  margin-top:10px;
 }
 .orders-box-header {
-  padding: 12px 15px; background: linear-gradient(120deg, #d91c2b, #9e0b18);
-  color: #fff; display: flex; justify-content: space-between; align-items: center;
+  padding:12px 15px; background:linear-gradient(120deg,var(--red),var(--dark-red));
+  color:#fff; display:flex; justify-content:space-between; align-items:center;
 }
-.orders-box-header h3 { font-size: 14px; font-weight: 900; }
+.orders-box-header h3 { font-size:14.5px; font-weight:900; }
 .refresh-btn {
-  border: none; background: rgba(255,255,255,0.2); color: #fff;
-  padding: 5px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; cursor: pointer;
+  border:none; background:rgba(255,255,255,0.22); color:#fff;
+  padding:5px 10px; border-radius:18px; font-size:10.5px; font-weight:800; cursor:pointer;
 }
-.orders-list { padding: 12px; display: flex; flex-direction: column; gap: 9px; }
-.order-gift-item { background: #fff7f7; border: 1px solid rgba(217, 28, 43, 0.2); border-radius: 14px; padding: 10px 12px; }
+.orders-list { padding:12px; display:flex; flex-direction:column; gap:9px; }
+.order-gift-item { background:#fff7f7; border:1px solid rgba(217,28,43,0.2); border-radius:13px; padding:10px 12px; }
 .order-account-box {
-  background: #fff; border: 1px dashed rgba(217, 28, 43, 0.4);
-  padding: 8px 10px; border-radius: 9px; font-family: monospace;
-  font-size: 12px; font-weight: 800; word-break: break-all;
-  margin-top: 4px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  background:#fff; border:1px dashed rgba(217,28,43,0.4);
+  padding:8px 10px; border-radius:8px; font-family:monospace;
+  font-size:13px; font-weight:800; word-break:break-all;
+  margin-top:5px; display:flex; justify-content:space-between; align-items:center; gap:7px;
 }
 .copy-mini {
-  border: none; background: var(--christmas-red); color: #fff;
-  font-family: 'Inter', sans-serif; font-size: 9.5px; font-weight: 800;
-  padding: 4px 8px; border-radius: 7px; cursor: pointer; flex-shrink: 0;
-}
-.empty-gift-box { text-align: center; padding: 24px 14px; }
-.empty-gift-icon { font-size: 42px; margin-bottom: 6px; display: inline-block; animation: wiggle 2.3s infinite; }
-@keyframes wiggle { 0%,100%{transform:rotate(0)} 25%{transform:rotate(-6deg)} 75%{transform:rotate(6deg)} }
-.red-outline-btn {
-  border: none; background: linear-gradient(120deg, #d91c2b, #b11120);
-  color: #fff; padding: 10px 16px; border-radius: 11px; font-size: 11px; font-weight: 800; cursor: pointer;
+  border:none; background:var(--red); color:#fff;
+  font-family:inherit; font-size:10px; font-weight:800;
+  padding:5px 8px; border-radius:6px; cursor:pointer;
 }
 
-/* Slide 3 & 4 */
-.step-card {
-  width: 100%; background: rgba(255,255,255,0.92);
-  border: 1px solid rgba(217,28,43,0.18); border-radius: 16px;
-  padding: 12px 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 9px;
+.panel-card {
+  width:100%; background:#fff; border:1.5px solid rgba(217,28,43,0.2);
+  border-radius:18px; padding:15px; margin-bottom:11px;
+  box-shadow:0 8px 20px rgba(15,23,42,0.06);
 }
-.step-icon {
-  width: 36px; height: 36px; border-radius: 11px;
-  background: linear-gradient(135deg, #d91c2b, #ff4757);
-  color: #fff; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;
+.flake-balance-box {
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(135deg,#e0f2fe,#f0f9ff);
+  border:1px solid #7dd3fc; border-radius:14px; padding:13px;
+  margin-bottom:11px;
 }
-.step-card h4 { font-size: 12.5px; font-weight: 900; }
-.step-card p { font-size: 10.5px; color: var(--text-muted); line-height: 1.4; }
-.action-grid { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
-.christmas-action-btn {
-  background: #fff; border: 1.5px solid rgba(217,28,43,0.25); color: #0f172a;
-  padding: 12px 10px; border-radius: 14px; font-size: 11.5px; font-weight: 800;
-  cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px;
-}
-.christmas-action-btn span { font-size: 19px; }
-.about-box {
-  width: 100%; background: rgba(255,255,255,0.92);
-  border: 1px solid rgba(217,28,43,0.18); border-radius: 16px;
-  padding: 13px 15px; margin-bottom: 9px;
-}
-.about-box h3 { font-size: 13.5px; font-weight: 900; color: var(--christmas-red); margin-bottom: 4px; }
-.about-box p { font-size: 11px; color: #475569; line-height: 1.5; }
+.flake-big { font-size:24px; font-weight:900; color:#0369a1; }
 
-footer { margin-top: 6px; text-align: center; color: #94a3b8; font-size: 9.5px; }
+.progress-bar-bg {
+  width:100%; height:11px; background:#e2e8f0; border-radius:20px; overflow:hidden; margin:9px 0 5px;
+}
+.progress-bar-fill {
+  height:100%; background:linear-gradient(90deg,#38bdf8,#0284c7); border-radius:20px;
+  transition:width 0.3s ease;
+}
 
-/* Bottom Nav */
+.topup-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:9px; }
+.topup-btn {
+  border:1px solid #7dd3fc; background:#f0f9ff; color:#0369a1;
+  padding:10px; border-radius:11px; font-size:12px; font-weight:900; cursor:pointer;
+}
+
 .bottom-nav {
-  width: 100%; max-width: 390px; margin: 4px auto 2px; padding: 4px;
-  background: rgba(255,255,255,0.92); border: 1px solid rgba(217,28,43,0.22);
-  border-radius: 30px; display: flex; justify-content: space-between; flex-shrink: 0;
+  width:100%; max-width:430px; margin:5px auto 2px; padding:4px;
+  background:rgba(255,255,255,0.94); border:1px solid rgba(217,28,43,0.22);
+  border-radius:30px; display:flex; justify-content:space-between; flex-shrink:0;
 }
 .nav-pill {
-  flex: 1; border: none; background: transparent; color: #64748b;
-  font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 8px 4px;
-  border-radius: 24px; cursor: pointer; transition: all 0.22s ease;
+  flex:1; border:none; background:transparent; color:#64748b;
+  font-family:inherit; font-size:10.5px; font-weight:800; padding:9px 2px;
+  border-radius:24px; cursor:pointer; transition:all 0.22s ease;
 }
-.nav-pill.active {
-  background: linear-gradient(120deg, #d91c2b, #a80d1b);
-  color: #fff; box-shadow: 0 4px 12px rgba(217,28,43,0.35);
-}
+.nav-pill.active { background:linear-gradient(120deg,var(--red),#a80d1b); color:#fff; }
+
+footer { margin-top:10px; text-align:center; color:#64748b; font-size:11px; line-height:1.55; }
+.love-line { color:var(--red); font-weight:800; }
 
 .toast {
-  position: fixed; left: 50%; bottom: 70px;
-  transform: translateX(-50%) translateY(18px);
-  background: #0f172a; color: #fff; padding: 9px 14px;
-  border-radius: 13px; font-size: 11.5px; font-weight: 700;
-  opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 99;
+  position:fixed; left:50%; bottom:68px; transform:translateX(-50%) translateY(18px);
+  background:#0f172a; color:#fff; padding:10px 15px; border-radius:12px;
+  font-size:12px; font-weight:700; opacity:0; pointer-events:none; transition:0.25s; z-index:99;
 }
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-.swipe-hint {
-  margin-top: 10px; font-size: 10px; font-weight: 800; color: var(--christmas-red);
-  background: rgba(255,255,255,0.85); border: 1px solid rgba(217,28,43,0.22);
-  padding: 6px 12px; border-radius: 30px; animation: hintSlide 2s infinite;
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+.maintenance-overlay {
+  position:fixed; inset:0; background:#0f172a; color:#fff; z-index:200;
+  display:none; flex-direction:column; align-items:center; justify-content:center;
+  padding:24px; text-align:center;
 }
-@keyframes hintSlide { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-5px)} }
+.maintenance-overlay.show { display:flex; }
 </style>
 </head>
 <body>
 
-<div class="bg-glow-red"></div>
-<div class="bg-glow-blue"></div>
+<div class="maintenance-overlay" id="maintenanceOverlay">
+  <div style="font-size:46px;">🛠️❄️</div>
+  <h2 style="margin:10px 0;font-family:'Playfair Display',serif;font-size:24px;">Store Maintenance</h2>
+  <p id="maintenanceMsg" style="color:#94a3b8;font-size:14px;"></p>
+</div>
+
 <canvas id="snowCanvas"></canvas>
 
 <div class="app">
@@ -312,51 +339,67 @@ footer { margin-top: 6px; text-align: center; color: #94a3b8; font-size: 9.5px; 
       <div class="santa-badge">🎅</div>
       <div class="logo">CARS<span>STATION</span></div>
     </div>
-    <div class="xmas-pill">❄️ XMAS CART</div>
+    <div class="header-right">
+      <select class="lang-select" id="langSelect" onchange="setLanguage(this.value)">
+        <option value="en">EN</option>
+        <option value="ru">RU</option>
+        <option value="ar">AR</option>
+        <option value="af">AF</option>
+      </select>
+      <div class="flake-chip" id="headerFlakes">❄️ 0</div>
+    </div>
   </header>
+
+  <div class="ticker-wrap">
+    <div class="ticker-move" id="tickerMove">🔥 Recent: Loading purchases...</div>
+  </div>
 
   <div class="slider-viewport" id="sliderViewport">
     <div class="slider-track" id="sliderTrack">
 
-      <!-- SLIDE 1: STORE -->
+      <!-- SLIDE 0: STORE -->
       <section class="slide">
         <div class="slide-inner">
-          <div class="xmas-tag">🎄 CHRISTMAS PACKS</div>
-          <h1 class="hero-title">PICK YOUR<br><span>GIFT PACKS.</span></h1>
+          <div class="tag" data-i18n="tag">🎄 CHRISTMAS PACKS</div>
+          <h1 class="hero-title" data-i18n="hero">PICK YOUR <br><span>GIFT PACKS.</span></h1>
 
-          <!-- PACK 1: 10 STARS -->
-          <div class="pack-card" style="margin-top:12px;">
+          <div class="pack-card">
             <div class="ribbon-top"></div>
             <div class="pack-body">
               <div class="pack-top">
                 <span class="pack-label">🎁 PACK 01 • STARTER KING</span>
-                <span class="stock-badge stock-high" id="stockBadge1">Checking...</span>
+                <span class="stock-badge stock-high" id="stockBadge1">Available</span>
               </div>
               <div class="pack-title">10K Coins + KING Rank</div>
               <div class="pack-sub">Car Parking Multiplayer 2 Account</div>
               <div class="pack-features">
                 <span class="feat-chip">🪙 10,000 Coins</span>
                 <span class="feat-chip">♛ KING Rank</span>
-                <span class="feat-chip">⚡ Auto Delivery</span>
               </div>
               <div class="pack-bottom">
-                <div class="pack-price"><small>PRICE PER ACCOUNT</small>⭐ 10 Stars</div>
+                <div>
+                  <div class="price-line">
+                    <span class="mrp" id="mrp1">15⭐</span>
+                    <span class="pack-price" id="starPrice1">10⭐</span>
+                    <span class="disc-pill" id="disc1">-33%</span>
+                  </div>
+                  <div class="flake-price-note" id="flakePrice1">❄️ 8 Snowflakes (-20%)</div>
+                </div>
                 <div class="stepper">
-                  <button class="step-btn" id="minus1" onclick="changeQty(1, -1)">−</button>
+                  <button class="step-btn" id="minus1" onclick="changeQty(1,-1)">−</button>
                   <span class="qty-num" id="qty1">0</span>
-                  <button class="step-btn" id="plus1" onclick="changeQty(1, 1)">+</button>
+                  <button class="step-btn" id="plus1" onclick="changeQty(1,1)">+</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- PACK 2: 50 STARS -->
           <div class="pack-card">
             <div class="ribbon-top"></div>
             <div class="pack-body">
               <div class="pack-top">
                 <span class="pack-label">🏎️ PACK 02 • SUPERCAR GARAGE</span>
-                <span class="stock-badge stock-high" id="stockBadge2">Checking...</span>
+                <span class="stock-badge stock-high" id="stockBadge2">Available</span>
               </div>
               <div class="pack-title">ZL1 + Mustang GTD + Focus</div>
               <div class="pack-sub">All 3 Supercars in One Account</div>
@@ -366,409 +409,100 @@ footer { margin-top: 6px; text-align: center; color: #94a3b8; font-size: 9.5px; 
                 <span class="feat-chip">🚗 Ford Focus</span>
               </div>
               <div class="pack-bottom">
-                <div class="pack-price"><small>PRICE PER ACCOUNT</small>⭐ 50 Stars</div>
+                <div>
+                  <div class="price-line">
+                    <span class="mrp" id="mrp2">65⭐</span>
+                    <span class="pack-price" id="starPrice2">50⭐</span>
+                    <span class="disc-pill" id="disc2">-23%</span>
+                  </div>
+                  <div class="flake-price-note" id="flakePrice2">❄️ 40 Snowflakes (-20%)</div>
+                </div>
                 <div class="stepper">
-                  <button class="step-btn" id="minus2" onclick="changeQty(2, -1)">−</button>
+                  <button class="step-btn" id="minus2" onclick="changeQty(2,-1)">−</button>
                   <span class="qty-num" id="qty2">0</span>
-                  <button class="step-btn" id="plus2" onclick="changeQty(2, 1)">+</button>
+                  <button class="step-btn" id="plus2" onclick="changeQty(2,1)">+</button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- CART BAR -->
+          <div class="payment-mode-card">
+            <div class="payment-mode-title">💳 SELECT PAYMENT MODE</div>
+            <div class="currency-toggle">
+              <button class="curr-btn active" id="currStarsBtn" onclick="setCurrency('stars')">
+                ⭐ Stars
+                <span>Full Price</span>
+              </button>
+              <button class="curr-btn" id="currFlakesBtn" onclick="setCurrency('flakes')">
+                ❄️ Snowflakes
+                <span>Discount Applied!</span>
+              </button>
+            </div>
+          </div>
+
           <div class="cart-bar">
-            <div class="cart-info">
+            <div class="cart-left">
               <small>TOTAL CART</small>
               <div class="cart-total" id="cartTotal">⭐ 0 Stars</div>
             </div>
             <button id="buyBtn" class="checkout-btn" onclick="checkoutCart()">OPEN GIFTS →</button>
           </div>
-
-          <div class="swipe-hint">← Swipe left for My Orders</div>
         </div>
       </section>
 
-      <!-- SLIDE 2: MY ORDERS -->
+      <!-- SLIDE 1: MY ORDERS -->
       <section class="slide">
         <div class="slide-inner">
-          <div class="xmas-tag">📦 UNBOXED ORDERS</div>
-          <h2 class="section-title">My Orders</h2>
-          <p class="section-sub">Your delivered CPM2 accounts appear inside festive gift boxes.</p>
+          <div class="tag">📦 UNBOXED ORDERS</div>
+          <h2 class="section-title" data-i18n="ordersTitle">My Orders</h2>
           <div class="orders-gift-wrapper">
             <div class="ribbon-top"></div>
             <div class="orders-box-header">
               <h3>🎁 My Gift Box Orders</h3>
-              <button class="refresh-btn" onclick="loadOrders()">↻ Sync</button>
+              <button class="refresh-btn" onclick="syncState()">↻ Sync</button>
             </div>
             <div class="orders-list" id="ordersList"></div>
           </div>
-          <div class="swipe-hint" style="margin-top:12px;">← Swipe left for How It Works</div>
         </div>
       </section>
 
-      <!-- SLIDE 3: HOW IT WORKS -->
+      <!-- SLIDE 2: SNOWFLAKES & REFERRALS -->
       <section class="slide">
         <div class="slide-inner">
-          <div class="xmas-tag">⚡ INSTANT AUTOMATION</div>
-          <h2 class="section-title">How It Works</h2>
-          <p class="section-sub">Select packs, pay with Stars, receive accounts automatically.</p>
-
-          <div class="step-card">
-            <div class="step-icon">➕</div>
-            <div><h4>1. Pick Quantities</h4><p>Choose any amount of 10⭐ or 50⭐ packs using + and −.</p></div>
+          <div class="tag">❄️ SNOWFLAKES & REFERRALS</div>
+          <h2 class="section-title" data-i18n="flakesTitle">Snowflakes</h2>
+          <div class="panel-card" style="margin-top:10px;">
+            <div class="flake-balance-box">
+              <div>
+                <small style="font-size:10.5px;font-weight:800;color:#0369a1;">YOUR BALANCE</small>
+                <div class="flake-big" id="flakesBig">0 ❄️</div>
+              </div>
+              <button style="padding:9px 13px;border:none;background:#0284c7;color:#fff;border-radius:10px;font-weight:800;font-size:12px;cursor:pointer;" onclick="openBotCmd('snowflakes')">
+                + Top Up
+              </button>
+            </div>
+            <p style="font-size:12px;color:#475569;line-height:1.55;">
+              <b>1 ❄️ Snowflake = 1 ⭐ Star.</b> Top up up to <b>100 ❄️</b> (minimum 10 ❄️) and use Snowflakes to buy packs at a discounted price!
+            </p>
+            <div class="topup-grid">
+              <button class="topup-btn" onclick="openBotCmd('topup_10')">+10 ❄️ (10⭐)</button>
+              <button class="topup-btn" onclick="openBotCmd('topup_25')">+25 ❄️ (25⭐)</button>
+              <button class="topup-btn" onclick="openBotCmd('topup_50')">+50 ❄️ (50⭐)</button>
+              <button class="topup-btn" onclick="openBotCmd('topup_100')">+100 ❄️ (100⭐)</button>
+            </div>
           </div>
-          <div class="step-card">
-            <div class="step-icon">⭐</div>
-            <div><h4>2. Pay Total Stars</h4><p>Telegram verifies the exact Star total before delivery.</p></div>
-          </div>
-          <div class="step-card">
-            <div class="step-icon">🎁</div>
-            <div><h4>3. Auto Unbox</h4><p>Bot checks stock, assigns accounts, and sends them to chat.</p></div>
-          </div>
 
-          <div class="swipe-hint" style="margin-top:10px;">← Swipe left for About & Support</div>
-        </div>
-      </section>
-
-      <!-- SLIDE 4: ABOUT & SUPPORT -->
-      <section class="slide">
-        <div class="slide-inner">
-          <div class="xmas-tag">🛠️ HELP</div>
-          <h2 class="section-title">About & Support</h2>
-          <p class="section-sub">Need help with an order or custom pack? Reach out anytime.</p>
-          <div class="action-grid">
-            <button class="christmas-action-btn" onclick="openBotCommand('my_orders')"><span>📦</span>My Orders</button>
-            <button class="christmas-action-btn" onclick="openBotCommand('support')"><span>🛠️</span>Support</button>
-          </div>
-          <div class="about-box">
-            <h3>🎄 CarsStation CPM2</h3>
-            <p>Premium CPM2 accounts with instant Stars checkout. Pack 1 includes 10,000 coins + KING rank. Pack 2 includes Camaro ZL1, Mustang GTD, and Ford Focus in one account.</p>
-          </div>
-          <div class="about-box">
-            <h3>🛡️ Stock Protection</h3>
-            <p>Every payment checks live stock before completing. If stock runs out, payment is rejected before Stars are taken.</p>
-          </div>
-          <footer>© 2026 CarsStation CPM2 • Merry Christmas!</footer>
-        </div>
-      </section>
-
-    </div>
-  </div>
-
-  <nav class="bottom-nav">
-    <button class="nav-pill active" onclick="goToSlide(0)">🎁 Store</button>
-    <button class="nav-pill" onclick="goToSlide(1)">📦 Orders</button>
-    <button class="nav-pill" onclick="goToSlide(2)">⚡ Steps</button>
-    <button class="nav-pill" onclick="goToSlide(3)">❄️ Help</button>
-  </nav>
-</div>
-
-<div class="toast" id="toast"></div>
-
-<script>
-const tg = window.Telegram?.WebApp;
-if (tg) {
-  tg.ready();
-  tg.expand();
-  try {
-    tg.setHeaderColor('#f4f8ff');
-    tg.setBackgroundColor('#f4f8ff');
-  } catch (e) {}
-}
-
-const BOT_USERNAME = "carstationcpm2bot";
-
-// OPTIONAL: Put your TeleBotHost stock/invoice webapp URL here if you create one.
-// If left empty, stock check falls back to showing "Available" for both packs.
-const STOCK_API_URL = "";
-
-// Pack state
-const packs = {
-  1: { price: 10, qty: 0, stock: 10 }, // 10 = "Available", <10 = exact count, 0 = Out
-  2: { price: 50, qty: 0, stock: 10 }
-};
-
-function haptic(type = "light") {
-  try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {}
-}
-
-let toastTimer;
-function showToast(msg) {
-  const t = document.getElementById("toast");
-  t.innerText = msg;
-  t.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2400);
-}
-
-// ================= LIVE STOCK LOADER =================
-async function refreshStock() {
-  if (STOCK_API_URL && !STOCK_API_URL.includes("PASTE_")) {
-    try {
-      const res = await fetch(STOCK_API_URL);
-      const data = await res.json();
-      if (typeof data.pack1 === "number") packs[1].stock = data.pack1;
-      if (typeof data.pack2 === "number") packs[2].stock = data.pack2;
-    } catch (e) {
-      console.warn("Stock API failed, using cached/default stock");
-    }
-  }
-  updateStockUI();
-}
-
-function updateStockUI() {
-  [1, 2].forEach(id => {
-    const s = packs[id].stock;
-    const badge = document.getElementById("stockBadge" + id);
-    if (!badge) return;
-
-    badge.classList.remove("stock-high", "stock-low", "stock-out");
-
-    if (s <= 0) {
-      badge.classList.add("stock-out");
-      badge.innerText = "Out of Stock";
-    } else if (s < 10) {
-      badge.classList.add("stock-low");
-      badge.innerText = "Only " + s + " left";
-    } else {
-      badge.classList.add("stock-high");
-      badge.innerText = "Available";
-    }
-
-    // Clamp quantity if stock drops
-    if (packs[id].qty > s) packs[id].qty = s;
-    document.getElementById("qty" + id).innerText = packs[id].qty;
-
-    // Plus button disabled if out of stock or reached stock limit
-    const plusBtn = document.getElementById("plus" + id);
-    const minusBtn = document.getElementById("minus" + id);
-    if (plusBtn) plusBtn.disabled = (s <= 0 || packs[id].qty >= s);
-    if (minusBtn) minusBtn.disabled = (packs[id].qty <= 0);
-  });
-}
-
-// ================= QUANTITY STEPPER =================
-function changeQty(packId, delta) {
-  const p = packs[packId];
-  if (delta > 0) {
-    if (p.stock <= 0) return showToast("⚠️ Pack " + packId + " is out of stock");
-    if (p.qty >= p.stock) return showToast("⚠️ Only " + p.stock + " left in stock");
-    p.qty += 1;
-  } else {
-    if (p.qty <= 0) return;
-    p.qty -= 1;
-  }
-  haptic("light");
-  updateStockUI();
-  updateCartTotal();
-}
-
-function getCartSummary() {
-  const qty1 = packs[1].qty;
-  const qty2 = packs[2].qty;
-  const totalStars = qty1 * 10 + qty2 * 50;
-  const totalItems = qty1 + qty2;
-  return { qty1, qty2, totalStars, totalItems };
-}
-
-function updateCartTotal() {
-  const { totalStars, totalItems } = getCartSummary();
-  document.getElementById("cartTotal").innerText = "⭐ " + totalStars + " Stars";
-  const btn = document.getElementById("buyBtn");
-  btn.disabled = totalItems === 0;
-  btn.innerText = totalItems === 0 ? "SELECT PACKS" : "OPEN " + totalItems + " GIFT" + (totalItems > 1 ? "S" : "") + " →";
-}
-
-// ================= CHECKOUT =================
-function checkoutCart() {
-  const { qty1, qty2, totalStars, totalItems } = getCartSummary();
-  if (totalItems === 0) return;
-
-  // Validate against local stock one more time
-  if (qty1 > packs[1].stock || qty2 > packs[2].stock) {
-    return showToast("⚠️ Some selected packs are out of stock");
-  }
-
-  haptic("medium");
-
-  // Payload: p1=2,p2=1
-  const payload = "order_p1-" + qty1 + "_p2-" + qty2;
-
-  if (tg) {
-    // Pass quantity + total via start_param so /start buy in bot creates exact invoice
-    tg.openTelegramLink(
-      `https://t.me/${BOT_USERNAME}?start=buy_${qty1}_${qty2}`
-    );
-  } else {
-    window.location.href =
-      `https://t.me/${BOT_USERNAME}?start=buy_${qty1}_${qty2}`;
-  }
-}
-
-// ================= SWIPE SLIDER =================
-const track = document.getElementById("sliderTrack");
-const viewport = document.getElementById("sliderViewport");
-const navPills = document.querySelectorAll(".nav-pill");
-let currentSlide = 0;
-let startX = 0, currentX = 0, isDragging = false;
-
-function goToSlide(index) {
-  currentSlide = Math.max(0, Math.min(3, index));
-  track.style.transform = `translateX(-${currentSlide * 25}%)`;
-  navPills.forEach((p, i) => p.classList.toggle("active", i === currentSlide));
-  haptic("light");
-  if (currentSlide === 1) loadOrders();
-  if (currentSlide === 0) refreshStock();
-}
-
-viewport.addEventListener("touchstart", e => {
-  startX = e.touches[0].clientX;
-  currentX = startX;
-  isDragging = true;
-  track.classList.add("dragging");
-}, { passive: true });
-
-viewport.addEventListener("touchmove", e => {
-  if (!isDragging) return;
-  currentX = e.touches[0].clientX;
-  const diff = currentX - startX;
-  const offset = -(currentSlide * 25) + (diff / viewport.clientWidth) * 100;
-  track.style.transform = `translateX(${offset}%)`;
-}, { passive: true });
-
-viewport.addEventListener("touchend", () => {
-  if (!isDragging) return;
-  isDragging = false;
-  track.classList.remove("dragging");
-  const diff = currentX - startX;
-  const threshold = 50;
-  if (diff < -threshold && currentSlide < 3) goToSlide(currentSlide + 1);
-  else if (diff > threshold && currentSlide > 0) goToSlide(currentSlide - 1);
-  else goToSlide(currentSlide);
-});
-
-viewport.addEventListener("mousedown", e => {
-  startX = e.clientX; currentX = startX;
-  isDragging = true; track.classList.add("dragging");
-});
-window.addEventListener("mousemove", e => {
-  if (!isDragging) return;
-  currentX = e.clientX;
-  const diff = currentX - startX;
-  const offset = -(currentSlide * 25) + (diff / viewport.clientWidth) * 100;
-  track.style.transform = `translateX(${offset}%)`;
-});
-window.addEventListener("mouseup", () => {
-  if (!isDragging) return;
-  isDragging = false; track.classList.remove("dragging");
-  const diff = currentX - startX;
-  if (diff < -55 && currentSlide < 3) goToSlide(currentSlide + 1);
-  else if (diff > 55 && currentSlide > 0) goToSlide(currentSlide - 1);
-  else goToSlide(currentSlide);
-});
-
-// ================= ORDERS =================
-function loadOrders() {
-  const listEl = document.getElementById("ordersList");
-  let orders = [];
-  try {
-    orders = JSON.parse(localStorage.getItem("cpm2_orders") || "[]");
-  } catch (e) {}
-
-  const startParam = tg?.initDataUnsafe?.start_param;
-  if (startParam && startParam.startsWith("delivered_")) {
-    const acc = startParam.replace("delivered_", "");
-    if (acc && !orders.some(o => o.account === acc)) {
-      orders.unshift({
-        account: acc,
-        date: new Date().toLocaleString(),
-        status: "DELIVERED"
-      });
-      localStorage.setItem("cpm2_orders", JSON.stringify(orders));
-    }
-  }
-
-  if (orders.length === 0) {
-    listEl.innerHTML = `
-      <div class="empty-gift-box">
-        <div class="empty-gift-icon">🎁</div>
-        <h4>No Gift Boxes Opened Yet</h4>
-        <p>Pick a pack from the Store slide to unbox your first CPM2 account.</p>
-        <button class="red-outline-btn" onclick="goToSlide(0)">🎄 Go to Store</button>
-      </div>
-    `;
-    return;
-  }
-
-  listEl.innerHTML = orders.map(o => `
-    <div class="order-gift-item">
-      <div style="display:flex;justify-content:space-between;font-size:9.5px;font-weight:800;">
-        <span style="color:#166534;">🎁 ${o.status || "DELIVERED"}</span>
-        <span style="color:#64748b;">${o.date || ""}</span>
-      </div>
-      <div class="order-account-box">
-        <span>${o.account || "Pending"}</span>
-        <button class="copy-mini" onclick="copyAccount('${o.account || ""}')">COPY</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-function copyAccount(text) {
-  if (!text) return;
-  navigator.clipboard?.writeText(text);
-  haptic("medium");
-  showToast("📋 Copied to clipboard!");
-}
-
-function openBotCommand(cmd) {
-  haptic("light");
-  const url = `https://t.me/${BOT_USERNAME}?start=${cmd}`;
-  if (tg) tg.openTelegramLink(url);
-  else window.location.href = url;
-}
-
-// ================= SNOW =================
-const canvas = document.getElementById("snowCanvas");
-const ctx = canvas.getContext("2d");
-let flakes = [];
-function resizeSnow() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-function createFlakes() {
-  flakes = [];
-  const count = Math.floor(window.innerWidth / 14);
-  for (let i = 0; i < count; i++) {
-    flakes.push({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 2.5 + 1,
-      speedY: Math.random() * 1.1 + 0.5,
-      speedX: Math.random() * 0.8 - 0.4,
-      opacity: Math.random() * 0.65 + 0.25
-    });
-  }
-}
-function drawSnow() {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  for (const f of flakes) {
-    ctx.beginPath();
-    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${f.opacity})`;
-    ctx.fill();
-    f.y += f.speedY; f.x += f.speedX;
-    if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
-    if (f.x > canvas.width + 5) f.x = -5;
-    if (f.x < -5) f.x = canvas.width + 5;
-  }
-  requestAnimationFrame(drawSnow);
-}
-resizeSnow(); createFlakes(); drawSnow();
-window.addEventListener("resize", () => { resizeSnow(); createFlakes(); });
-
-// Init
-updateStockUI();
-updateCartTotal();
-loadOrders();
-</script>
-</body>
-</html>
+          <div class="panel-card">
+            <h3 style="font-size:15.5px;font-weight:900;margin-bottom:6px;">🎁 Refer & Earn 10 ❄️</h3>
+            <p style="font-size:12px;color:#475569;line-height:1.5;">
+              Invite 3 friends using your link and get <b>+10 ❄️ Snowflakes</b> automatically. Repeat unlimited times!
+            </p>
+            <div style="margin-top:9px;font-size:12px;font-weight:800;display:flex;justify-content:space-between;">
+              <span>Progress: <span id="refProgressText">0/3</span></span>
+              <span>Total Refers: <span id="refTotalText">0</span></span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="refProgressFill" style="width:0%"></div>
+            </div>
+            <button style="width:100%;margin-top:10px;padding:11px;border:none;border-radius:11px;background:linear-gradient(120deg,#0284c7,#0369a1);color:#fff;font-weight:900;font-size:12.5px;cursor:pointer;" onclick="shareReferral()">
+              🔗 Share
